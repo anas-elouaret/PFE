@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Check, Zap, Sparkles, Crown } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../ui";
+import { SHOW_PRICES, formatAmount, priceOnRequest } from "../../config/pricing";
 
 const bundleIcons = {
   starter: Zap,
@@ -14,11 +16,8 @@ const bundleAccents = {
   premium: "text-amber-600 bg-amber-50 border-amber-100",
 };
 
-function formatPrice(amount) {
-  return new Intl.NumberFormat("fr-FR").format(amount);
-}
-
 export default function ServiceBundleCard({ bundle, services, onAddBundle, inCart }) {
+  const { t } = useTranslation();
   const Icon = bundleIcons[bundle.id] || Sparkles;
   const accent = bundleAccents[bundle.id] || bundleAccents.starter;
 
@@ -36,16 +35,24 @@ export default function ServiceBundleCard({ bundle, services, onAddBundle, inCar
           <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${accent.split(" ").slice(1).join(" ")}`}>
             <Icon className={`w-4.5 h-4.5 ${accent.split(" ")[0]}`} />
           </div>
-          <span className={`text-[10px] font-bold uppercase tracking-widest ${accent.split(" ")[0]}`}>
-            {bundle.savings}
-          </span>
+          {SHOW_PRICES && (
+            <span className={`text-[10px] font-bold uppercase tracking-widest ${accent.split(" ")[0]}`}>
+              {bundle.savings}
+            </span>
+          )}
         </div>
 
         <h3 className="text-lg font-bold text-slate-900 mb-1">{bundle.name}</h3>
         <p className="text-sm text-slate-500 mb-3">{bundle.description}</p>
 
         <div className="text-2xl font-extrabold text-slate-900 mb-1">
-          {formatPrice(bundle.price)} <span className="text-sm font-medium text-slate-400">MAD</span>
+          {SHOW_PRICES ? (
+            <>
+              {formatAmount(bundle.price)} <span className="text-sm font-medium text-slate-400">MAD</span>
+            </>
+          ) : (
+            <span className="text-base font-bold text-orange-700">{priceOnRequest(t)}</span>
+          )}
         </div>
 
         <div className="space-y-1.5 mb-5 mt-4">

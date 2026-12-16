@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 import { Grid3X3 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import ServiceCard from "../../components/services/ServiceCard";
@@ -154,17 +155,21 @@ export default function ServiceFamilyPage({
                         {localizedServiceTitle(bundle, i18n.language)}
                       </h3>
                       <p className="mb-2 text-sm text-zinc-500">{bundle.description}</p>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm text-zinc-400 line-through">
-                          {formatPrice(bundle.price + bundle.savings)} MAD
-                        </span>
-                        <span className="text-lg font-bold text-orange-700">
-                          {formatPrice(bundle.price)} MAD
-                        </span>
-                        <span className="rounded-full border border-green-200 bg-green-50 px-1.5 py-0.5 text-[10px] text-green-700">
-                          −{formatPrice(bundle.savings)} MAD
-                        </span>
-                      </div>
+                      {SHOW_PRICES ? (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm text-zinc-400 line-through">
+                            {formatPrice(bundle.price + bundle.savings)} MAD
+                          </span>
+                          <span className="text-lg font-bold text-orange-700">
+                            {formatPrice(bundle.price)} MAD
+                          </span>
+                          <span className="rounded-full border border-green-200 bg-green-50 px-1.5 py-0.5 text-[10px] text-green-700">
+                            −{formatPrice(bundle.savings)} MAD
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-sm font-bold text-orange-700">{priceOnRequest(t)}</p>
+                      )}
                     </div>
                   </div>
                 </div>

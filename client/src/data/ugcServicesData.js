@@ -138,6 +138,58 @@ export const services = [
       "Share-optimized format",
     ],
   },
+
+  // ─── Scripts and briefs (AI writing workflow) ─────────────────────────
+  // The filming stays with a creator or with you; what ships here is the
+  // written plan the camera follows.
+  {
+    id: "reels-script-pack",
+    title: "Reels Script Pack",
+    description: "Ten short-form scripts written second by second: the hook, what happens on screen, what is said, and the call to action.",
+    price: 1800,
+    category: "ugc",
+    icon: "📝",
+    tags: ["script", "reels", "tiktok", "short-form"],
+    features: [
+      "10 scripts built around your product and your audience",
+      "Timed shot by shot, with the spoken line for each beat",
+      "Written for Moroccan Arabic or French delivery",
+      "On-screen text and caption supplied per script",
+      "A shot list so filming needs no further decisions",
+    ],
+  },
+  {
+    id: "hook-bank",
+    title: "Hook Bank",
+    description: "Thirty opening lines written for your niche, so the first three seconds stop the scroll instead of being improvised.",
+    price: 1200,
+    category: "ugc",
+    icon: "🪝",
+    tags: ["hooks", "short-form", "copywriting"],
+    features: [
+      "30 hooks grouped by angle: problem, result, curiosity, contrast",
+      "Each with the on-screen text and the spoken opening line",
+      "Written for your product, not borrowed from other markets",
+      "Notes on which hook suits which format",
+      "Reusable across every video you make afterwards",
+    ],
+  },
+  {
+    id: "creator-brief",
+    title: "Creator Brief",
+    description: "The brief you hand to a UGC creator: what to film, how to say it, what to avoid, and what counts as delivered.",
+    price: 1500,
+    category: "ugc",
+    icon: "📋",
+    tags: ["brief", "ugc", "creators"],
+    features: [
+      "Product positioning and the three points every video must land",
+      "Shot requirements, format, length and framing",
+      "Wording to use and claims that must not be made",
+      "Delivery checklist so revisions do not become open-ended",
+      "A usage-rights clause you can put in front of a creator",
+    ],
+  },
 ];
 
 export const bundles = [

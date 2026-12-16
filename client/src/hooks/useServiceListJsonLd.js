@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useJsonLd, ORIGIN } from "./useSeo";
 import useServiceRatings from "./useServiceRatings";
+import { SHOW_PRICES } from "../config/pricing";
 
 /**
  * Structured data for a page that lists services.
@@ -29,12 +30,16 @@ export default function useServiceListJsonLd({ services = [], path, name }) {
           description: service.description,
           provider: { "@type": "Organization", name: "GROWSTACK", url: ORIGIN },
           areaServed: { "@type": "Country", name: "Maroc" },
-          offers: {
-            "@type": "Offer",
-            price: service.price,
-            priceCurrency: "MAD",
-            availability: "https://schema.org/InStock",
-          },
+          ...(SHOW_PRICES
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  price: service.price,
+                  priceCurrency: "MAD",
+                  availability: "https://schema.org/InStock",
+                },
+              }
+            : {}),
         };
 
         if (rating) {

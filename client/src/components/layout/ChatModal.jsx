@@ -18,31 +18,31 @@ const FALLBACK_SERVICES = [
   {
     keywords: ["logo", "brand identity", "branding", "marque", "identité"],
     link: { path: SERVICE_LINKS["Graphic Design"], label: "Consulter ce service" },
-    text: "Logo Design & Brand Identity — Logo Design from 2,500 MAD, Brand Identity from 4,500 MAD. Includes vector files, color palettes, typography, and brand guidelines.",
+    text: "Logo Design & Brand Identity — logo, visual identity, colour palettes, typography and brand guidelines, with the source files. Quoted after a first conversation.",
     link: { path: "/services", label: "Consulter le service" },
   },
   {
     keywords: ["social media", "instagram", "tiktok", "facebook", "linkedin", "réseaux", "community"],
     link: { path: SERVICE_LINKS["Social Media Management"], label: "Consulter ce service" },
-    text: "Social Media Management — Instagram & TikTok Management at 2,500 MAD/month, Facebook & LinkedIn at 2,000 MAD/month. Bundles: Social Starter 3,500 MAD, Social Growth 5,500 MAD.",
+    text: "Social Media Management — Instagram, TikTok, Facebook and LinkedIn: content calendar, visuals and publishing. Quoted per month after a first conversation.",
     link: { path: "/services/social-media", label: "Consulter le service" },
   },
   {
     keywords: ["marketing", "strategy", "stratégie", "brand positioning", "growth", "funnel"],
     link: { path: SERVICE_LINKS["Marketing Strategy"], label: "Consulter ce service" },
-    text: "Marketing Strategy — Brand Positioning 3,500 MAD, Growth Strategy 4,500 MAD, Launch Strategy 4,000 MAD, Content Strategy 2,800 MAD.",
+    text: "Marketing Strategy — brand positioning, growth plan, launch plan and content strategy. Quoted per project scope.",
     link: { path: "/services/marketing-strategy", label: "Consulter le service" },
   },
   {
     keywords: ["ugc", "user-generated", "tiktok video", "instagram reel", "product review", "unboxing", "storytelling", "content creation", "création"],
     link: { path: SERVICE_LINKS["UGC"], label: "Consulter ce service" },
-    text: "UGC Content Creation — TikTok Videos & Instagram Reels from 3,000 MAD, Product Reviews & Unboxing from 2,500 MAD, Storytelling Ads 3,500 MAD.",
+    text: "UGC Content Creation — TikTok videos, Instagram reels, product reviews, unboxing and storytelling ads. Quoted by volume and format.",
     link: { path: "/services/ugc", label: "Commander ce service" },
   },
   {
     keywords: ["photography", "photo", "product photo", "event", "corporate", "lifestyle", "food", "e-commerce", "real estate", "portrait"],
     link: { path: SERVICE_LINKS["Photography"], label: "Consulter ce service" },
-    text: "Photography Services — Product Photography from 1,500 MAD, Event Photography from 4,000 MAD, E-commerce from 1,200 MAD, Fashion from 3,500 MAD.",
+    text: "Photography Services — product, e-commerce, event, fashion and corporate shoots. Quoted by the number of shots and the setup.",
     link: { path: "/services/photography", label: "Consulter le service" },
   },
   {
@@ -53,13 +53,13 @@ const FALLBACK_SERVICES = [
   {
     keywords: ["website", "web development", "site", "développement", "web app", "application"],
     link: { path: SERVICE_LINKS["Web Development"], label: "Consulter ce service" },
-    text: "Web Development — Conversion-led websites from $1,499, custom web applications from $2,499. SEO-ready, responsive, with CRM and analytics integration.",
+    text: "Web Development — conversion-led websites and custom web applications: SEO-ready, responsive, with CRM and analytics integration. Quoted per specification.",
     link: { path: "/services", label: "Consulter le service" },
   },
   {
     keywords: ["pricing", "price", "tarif", "cost", "combien", "prix", "budget"],
-    text: "Pricing Overview — Services range from 1,000 MAD to 6,500 MAD (MAD pricing). USD services from $299 to $2,499. Multi-service discounts available. Explore our full catalog.",
-    link: { path: "/services", label: "Voir les tarifs" },
+    text: "Pricing — prices are not listed on the site. Every project is quoted on its own scope, and the quote is free. Tell us what you need and by when.",
+    link: { path: "/get-started", label: "Demander un devis" },
   },
   {
     keywords: ["portfolio", "work", "projet", "project", "design", "réalisations"],

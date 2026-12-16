@@ -16,10 +16,10 @@
   "hero_badge": "Agence Créative Full-Service",
   "hero_heading1": "Développez plus vite.",
   "hero_heading2": "YOU GROW EVERYTHING FASTER",
-  "hero_desc": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 46 prestations au tarif affiché, livrées en 7 à 14 jours ouvrés.",
+  "hero_desc": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 64 prestations livrées en 7 à 14 jours ouvrés, chiffrées sur devis.",
   "hero_cta1": "Démarrer",
   "hero_cta2": "Découvrir nos services",
-  "hero_desc_sub": "Six familles de prestations chez un seul prestataire, au lieu d'en coordonner cinq. Chaque prix est affiché avant que vous demandiez un devis, à partir de 1 000 MAD.",
+  "hero_desc_sub": "Six familles de prestations chez un seul prestataire, au lieu d'en coordonner cinq. Chaque projet est chiffré dans un devis gratuit, selon son périmètre réel.",
   "services_title": "Nos Services",
   "services_desc": "De la création de contenu au marketing stratégique : choisissez la formule adaptée aux besoins de votre marque.",
   "services_logo_name": "Design de Logo",
@@ -37,6 +37,8 @@
   "services_social_feature2": "8 Posts / Mois",
   "services_social_feature3": "Gestion de Communauté",
   "services_social_feature4": "Analytiques Mensuelles",
+  "price_on_request": "Sur devis",
+  "price_quote_note": "Chaque prestation est chiffrée après un premier échange, selon le périmètre réel.",
   "services_add_to_cart": "Ajouter au Panier",
   "stats_projects": "Projets Réalisés",
   "stats_satisfaction": "Satisfaction Client",
@@ -176,7 +178,7 @@
   "why_title": "Pourquoi nous choisir",
   "why_subtitle": "Nos engagements, écrits noir sur blanc : délais, révisions et paiement.",
   "why_feature1_title": "3 séries de révisions incluses",
-  "why_feature1_desc": "Chaque projet comprend jusqu'à trois séries de modifications, comptées dans le prix affiché. Au-delà, c'est devisé avant d'être engagé.",
+  "why_feature1_desc": "Chaque projet comprend jusqu'à trois séries de modifications, comprises dans le devis. Au-delà, c'est chiffré avant d'être engagé.",
   "why_feature2_title": "Livré en 7 à 14 jours ouvrés",
   "why_feature2_desc": "C'est le délai de la plupart de nos projets. La date exacte est fixée au devis, avec les jalons, et pas après coup.",
   "why_feature3_title": "Un seul interlocuteur",
@@ -315,7 +317,7 @@
     "web": {
       "heroBadge": "Développement web",
       "title": "Agence web au Maroc",
-      "heroDesc": "Sites vitrines, e-commerce, refonte et référencement naturel. Tarifs affichés à partir de 1 500 MAD, livrés en 7 à 14 jours ouvrés."
+      "heroDesc": "Sites vitrines, e-commerce, refonte et référencement naturel, livrés en 7 à 14 jours ouvrés. Chiffré sur devis."
     },
     "graphic": {
       "heroBadge": "Design graphique",
@@ -612,12 +614,12 @@
     "logout": "Déconnexion",
     "ai_consultant": "Consultant AI"
   },
-  "footer_tagline": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 46 prestations, à partir de 1 000 MAD.",
+  "footer_tagline": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 64 prestations, chiffrées sur devis.",
   "footer_privacy": "Politique de confidentialité",
   "footer_terms": "Conditions d'utilisation",
   "footer_start_project": "Commencer un projet",
   "footer_all_rights": "Tous droits réservés.",
-  "ai_consultant_welcome": "Bonjour ! Je suis le consultant AI de Growstack. Renseignez-vous sur nos services : UGC, développement web, impression, design, stratégie marketing, réseaux sociaux, photographie, prix, forfaits, etc.",
+  "ai_consultant_welcome": "Bonjour ! Je suis le consultant AI de Growstack. Renseignez-vous sur nos services : UGC, développement web, impression, design, stratégie marketing, réseaux sociaux, photographie, délais, devis, etc.",
   "ai_consultant_placeholder": "Écrivez votre message...",
   "deliverables_title": "Ce que vous recevez",
   "deliverables_subtitle": "Chaque projet inclut un ensemble complet de fichiers prêts à l'emploi.",
@@ -814,8 +816,8 @@
   "contact_consent": "Votre nom, votre e-mail et votre message sont enregistrés uniquement pour vous répondre. Détail et suppression : <privacy>politique de confidentialité</privacy>.",
   "catalog": {
     "pretitle": "Catalogue complet",
-    "title": "Toutes nos prestations, au tarif affiché",
-    "description": "46 prestations en six familles, de 1 000 MAD à 20 000 MAD. Filtrez par catégorie ou par budget, ajoutez au panier, et recevez un devis chiffré."
+    "title": "Toutes nos prestations",
+    "description": "64 prestations en six familles. Filtrez par catégorie, ajoutez vos prestations à la demande, et recevez un devis chiffré."
   },
   "skip_to_content": "Aller au contenu",
   "notifications": {
@@ -827,7 +829,7 @@
   "pricing": {
     "pretitle": "Packs",
     "title": "Des packs pensés pour démarrer",
-    "description": "Plusieurs prestations réunies à un tarif unique, avec le même délai et les mêmes révisions que les prestations à l'unité."
+    "description": "Plusieurs prestations réunies dans un seul devis, avec le même délai et les mêmes révisions que les prestations à l'unité."
   },
   "hero_h1": "Agence digitale au Maroc"
 }

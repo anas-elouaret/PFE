@@ -93,8 +93,8 @@ export default function NeoServiceCard({ service, onAddToCart, inCart }) {
           </h3>
 
           {/* Price */}
-          <div className="text-2xl font-black text-black">
-            {formattedPrice}
+          <div className={SHOW_PRICES ? "text-2xl font-black text-black" : "text-sm font-black uppercase tracking-wider text-black/60"}>
+            {SHOW_PRICES ? formattedPrice : priceOnRequest(t)}
           </div>
 
           {/* Description */}

@@ -120,6 +120,58 @@ export const services = [
       "Monthly review calls",
     ],
   },
+
+  // ─── Planning and copy deliverables (AI writing workflow) ─────────────
+  // Documents, not day-to-day management: the client posts them themselves
+  // or hands them to whoever runs the account.
+  {
+    id: "content-calendar-30",
+    title: "30-Day Content Calendar",
+    description: "A month of content planned out: 30 posts with the caption, the hashtags and the visual brief for each, ready to schedule.",
+    price: 2000,
+    category: "social-media",
+    icon: "🗓️",
+    tags: ["content", "calendar", "planning", "captions"],
+    features: [
+      "30 dated posts across your formats: feed, reel and story",
+      "A written caption per post, in Moroccan Arabic or French",
+      "Hashtag set per post, not one list reused everywhere",
+      "A one-line visual brief per post for whoever shoots or designs it",
+      "Delivered as a spreadsheet you can hand to any scheduling tool",
+    ],
+  },
+  {
+    id: "profile-optimization",
+    title: "Profile Optimisation",
+    description: "Your bio, highlights and pinned posts rewritten so a first-time visitor understands what you sell and what to do next.",
+    price: 1200,
+    category: "social-media",
+    icon: "📍",
+    tags: ["bio", "profile", "conversion"],
+    features: [
+      "Bio rewritten with a clear offer and one call to action",
+      "Highlight names and covers planned out",
+      "The three pinned posts chosen and their captions written",
+      "Link-in-bio structure: what goes where, and in what order",
+      "Applies to Instagram, TikTok and Facebook",
+    ],
+  },
+  {
+    id: "caption-pack",
+    title: "Bilingual Caption Pack",
+    description: "Fifty captions written for your brand, in Moroccan Arabic and French, sorted by what each one is for.",
+    price: 1500,
+    category: "social-media",
+    icon: "💬",
+    tags: ["captions", "copywriting", "bilingual"],
+    features: [
+      "50 captions across promotion, education, proof and behind-the-scenes",
+      "Each one in Moroccan Arabic and in French",
+      "Written from your own offers, not generic filler",
+      "A call to action on every caption that asks for one thing",
+      "Delivered in an editable document, reusable all year",
+    ],
+  },
 ];
 
 export const bundles = [

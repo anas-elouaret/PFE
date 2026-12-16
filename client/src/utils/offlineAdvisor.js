@@ -10,6 +10,8 @@
  * first page load: this file is reached only when the advisor is down.
  */
 
+import { SHOW_PRICES } from "../config/pricing";
+
 const CATEGORY_ROUTES = {
   "graphic-design": "/services",
   "social-media": "/services/social-media",
@@ -122,7 +124,7 @@ function quoteCategory(group, query, limit = 3) {
   };
 
   const picked = [...group.services]
-    .filter((s) => typeof s.price === "number")
+    .filter((s) => (SHOW_PRICES ? typeof s.price === "number" : true))
     .sort(
       (a, b) =>
         relevance(b) - relevance(a) ||
@@ -131,10 +133,15 @@ function quoteCategory(group, query, limit = 3) {
     )
     .slice(0, limit);
 
-  return picked.map((s) => `${s.title} — ${formatPrice(s.price)} MAD`).join(" · ");
+  return picked
+    .map((s) => (SHOW_PRICES ? `${s.title} — ${formatPrice(s.price)} MAD` : s.title))
+    .join(" · ");
 }
 
+// Returns null while prices are hidden on the public site, so every caller
+// falls back to the plain category name instead of "from X MAD".
 function cheapest(group) {
+  if (!SHOW_PRICES) return null;
   const prices = group.services.map((s) => s.price).filter((p) => typeof p === "number");
   return prices.length ? Math.min(...prices) : null;
 }
@@ -172,8 +179,12 @@ export async function answerOffline(question) {
     const label = CATEGORY_LABELS[lang][group.id] || group.name;
     return {
       text: ar
-        ? `فـ${label} عندنا: ${quoteCategory(group, q)}. كل خدمة فيها التفاصيل كاملة فالصفحة ديالها، وإلى خديتي بزاف ديال الخدمات كيتنقص الثمن أوتوماتيكيا (10% بجوج، 15% بثلاثة، 20% بأربعة فما فوق).`
-        : `En ${label.toLowerCase()}, nous proposons : ${quoteCategory(group, q)}. Le détail de chaque prestation est sur sa page, et la remise s'applique automatiquement dès plusieurs services (10% pour 2, 15% pour 3, 20% pour 4 et plus).`,
+        ? SHOW_PRICES
+          ? `فـ${label} عندنا: ${quoteCategory(group, q)}. كل خدمة فيها التفاصيل كاملة فالصفحة ديالها، وإلى خديتي بزاف ديال الخدمات كيتنقص الثمن أوتوماتيكيا (10% بجوج، 15% بثلاثة، 20% بأربعة فما فوق).`
+          : `فـ${label} عندنا: ${quoteCategory(group, q)}. كل خدمة فيها التفاصيل كاملة فالصفحة ديالها، والثمن كنعطيوه فعرض سعر مجاني بعد أول تواصل، على حساب الحاجة الحقيقية ديال المشروع.`
+        : SHOW_PRICES
+          ? `En ${label.toLowerCase()}, nous proposons : ${quoteCategory(group, q)}. Le détail de chaque prestation est sur sa page, et la remise s'applique automatiquement dès plusieurs services (10% pour 2, 15% pour 3, 20% pour 4 et plus).`
+          : `En ${label.toLowerCase()}, nous proposons : ${quoteCategory(group, q)}. Le détail de chaque prestation est sur sa page, et le prix est chiffré dans un devis gratuit après un premier échange.`,
       link: {
         path: CATEGORY_ROUTES[group.id] || "/services",
         label: ar ? "شوف الخدمات" : "Voir les services",
@@ -208,6 +219,15 @@ export async function answerOffline(question) {
       })
       .filter(Boolean)
       .join(ar ? " · " : " · ");
+
+    if (!SHOW_PRICES) {
+      return {
+        text: ar
+          ? "الأثمنة ماكايناش معروضة فالموقع: كل مشروع كيتحسب على حساب الحاجة ديالو. قوليا شنو بغيتي وشحال ديال الوقت عندك، ونعطيك عرض سعر مجاني."
+          : "Les prix ne sont pas affichés : chaque projet est chiffré selon son périmètre. Dites-nous ce dont vous avez besoin et sous quel délai, et vous recevez un devis gratuit.",
+        link: { path: "/get-started", label: ar ? "طلب عرض سعر" : "Demander un devis" },
+      };
+    }
 
     return {
       text: ar

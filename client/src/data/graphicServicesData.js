@@ -138,6 +138,58 @@ export const services = [
       "Print & digital formats",
     ],
   },
+
+  // ─── Written deliverables (produced with an AI writing workflow) ──────
+  // These are text, not artwork: what the client receives is a document.
+  // They sit in this family because the words and the design ship together.
+  {
+    id: "brand-copy-pack",
+    title: "Brand Copy Pack",
+    description: "The words that go with the identity: name options, tagline, tone of voice and product copy, written in French, Arabic and English.",
+    price: 2000,
+    category: "graphic-design",
+    icon: "✍️",
+    tags: ["copywriting", "branding", "naming", "trilingual"],
+    features: [
+      "Up to 10 name or tagline options with the reasoning for each",
+      "Tone-of-voice guide: what the brand says and never says",
+      "Product and service descriptions, up to 10 items",
+      "Short and long company description for bios and listings",
+      "Delivered in French, Arabic and English, in an editable document",
+    ],
+  },
+  {
+    id: "brand-book-written",
+    title: "Written Brand Book",
+    description: "Your brand guidelines as a document a supplier can follow: usage rules, colours, typography and the wording behind every choice.",
+    price: 3000,
+    category: "graphic-design",
+    icon: "📘",
+    tags: ["branding", "guidelines", "documentation"],
+    features: [
+      "Logo usage: clear space, minimum sizes, what is not allowed",
+      "Colour and typography specification with exact values",
+      "Application examples for print, social and web",
+      "Writing rules so every text sounds like the same brand",
+      "Delivered as a print-ready PDF plus an editable source",
+    ],
+  },
+  {
+    id: "brand-audit",
+    title: "Brand Audit",
+    description: "A written review of how your brand currently reads: where it is inconsistent, what it says about you, and what to fix first.",
+    price: 2500,
+    category: "graphic-design",
+    icon: "🔎",
+    tags: ["audit", "branding", "consistency"],
+    features: [
+      "Review of your logo, colours, typography and existing materials",
+      "Where the brand contradicts itself, with screenshots",
+      "How you read next to three competitors",
+      "A fix list ordered by what changes the most for the least work",
+      "A 60 to 90 minute call to go through the findings",
+    ],
+  },
 ];
 
 export const bundles = [

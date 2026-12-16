@@ -16,7 +16,7 @@ export default function WebDevelopmentPage() {
       i18nKey="web"
       name="Développement web"
       seoTitle="Agence web au Maroc — création de site internet"
-      seoDescription="Création de sites vitrines et e-commerce, refonte et référencement naturel, à partir de 1 500 MAD. Tarifs affichés, livraison en 7 à 14 jours ouvrés."
+      seoDescription="Création de sites vitrines et e-commerce, refonte et référencement naturel. Livraison en 7 à 14 jours ouvrés. Devis gratuit après un premier échange."
       services={services}
       bundles={bundles}
       categories={categories}

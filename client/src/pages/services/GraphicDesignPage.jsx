@@ -17,7 +17,7 @@ export default function GraphicDesignPage() {
       i18nKey="graphic"
       name="Design graphique"
       seoTitle="Design graphique et identité visuelle au Maroc"
-      seoDescription="Logo, charte graphique, affiches, packaging et cartes de visite, à partir de 1 000 MAD. Fichiers sources inclus, trois séries de révisions, 7 à 14 jours ouvrés."
+      seoDescription="Logo, charte graphique, affiches, packaging et cartes de visite. Fichiers sources inclus, trois séries de révisions, 7 à 14 jours ouvrés. Devis gratuit."
       services={services}
       bundles={bundles}
       categories={categories}

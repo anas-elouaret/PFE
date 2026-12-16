@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 import { ShoppingBag, Tag, Sparkles, ArrowRight, Grid3X3 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { services, bundles, categories } from "../../data/photographyServicesData";
@@ -106,13 +107,17 @@ export default function PhotographyServicesPage() {
                     <div className="flex-1">
                       <h3 className="text-lg font-bold text-slate-900 mb-1">{localizedServiceTitle(bundle, i18n.language)}</h3>
                       <p className="text-sm text-zinc-500 mb-2">{bundle.description}</p>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm text-zinc-400 line-through">{formatPrice(bundle.price + bundle.savings)} MAD</span>
-                        <span className="text-lg font-bold text-orange-600">{formatPrice(bundle.price)} MAD</span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-600">
-                          Save {formatPrice(bundle.savings)} MAD
-                        </span>
-                      </div>
+                      {SHOW_PRICES ? (
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm text-zinc-400 line-through">{formatPrice(bundle.price + bundle.savings)} MAD</span>
+                          <span className="text-lg font-bold text-orange-600">{formatPrice(bundle.price)} MAD</span>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-600">
+                            Save {formatPrice(bundle.savings)} MAD
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-sm font-bold text-orange-700">{priceOnRequest(t)}</p>
+                      )}
                     </div>
                   </div>
                 </div>

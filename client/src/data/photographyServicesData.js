@@ -171,6 +171,57 @@ export const services = [
       "Blue hour photography",
     ],
   },
+
+  // ─── Written deliverables around a shoot (AI writing workflow) ────────
+  // Planning before the camera, and the text that ships with the images.
+  {
+    id: "product-copy-seo",
+    title: "Product Copy & Image SEO",
+    description: "Product descriptions, page titles and alt text written for every item, so a catalogue of photos can actually be found.",
+    price: 1800,
+    category: "photography",
+    icon: "🏷️",
+    tags: ["seo", "copywriting", "ecommerce", "alt-text"],
+    features: [
+      "Description per product, written from its real attributes",
+      "Page title and meta description per product",
+      "Alt text for every image, written to describe not to stuff",
+      "File-naming convention for the image set",
+      "Up to 30 products, in French, Arabic or English",
+    ],
+  },
+  {
+    id: "shot-list-moodboard",
+    title: "Shot List & Moodboard",
+    description: "The plan for a shoot before anyone shows up: every shot listed, with the reference, the setup and the order to shoot in.",
+    price: 1200,
+    category: "photography",
+    icon: "🎞️",
+    tags: ["planning", "shot-list", "moodboard"],
+    features: [
+      "Every shot listed with framing, angle and background",
+      "A visual reference per shot, sourced and credited",
+      "Props, surfaces and lighting notes per setup",
+      "Shooting order that groups setups to save studio time",
+      "A checklist to tick off on the day",
+    ],
+  },
+  {
+    id: "product-shoot-guide",
+    title: "In-House Shooting Guide",
+    description: "A guide for shooting your own products on a phone: the setup, the settings, and the mistakes that make photos look cheap.",
+    price: 1500,
+    category: "photography",
+    icon: "📱",
+    tags: ["guide", "product", "mobile", "training"],
+    features: [
+      "A repeatable setup you can build with what you already own",
+      "Phone settings, distance and angle per product type",
+      "Lighting: what works near a window, and what to never do",
+      "A simple editing routine that keeps colours true",
+      "Written for your actual products, with a 60-minute walkthrough call",
+    ],
+  },
 ];
 
 export const bundles = [

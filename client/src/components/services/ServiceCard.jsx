@@ -5,10 +5,7 @@ import ServiceRating from "./ServiceRating";
 import ServiceVisual from "./ServiceVisual";
 import useServiceRatings from "../../hooks/useServiceRatings";
 import { localizedServiceTitle } from "../../data/serviceTranslations";
-
-function formatPrice(amount) {
-  return new Intl.NumberFormat("fr-FR").format(amount);
-}
+import { SHOW_PRICES, formatAmount, priceOnRequest } from "../../config/pricing";
 
 export default function ServiceCard({ service, onAddToCart }) {
   const { t, i18n } = useTranslation();
@@ -26,10 +23,14 @@ export default function ServiceCard({ service, onAddToCart }) {
         <div className="flex flex-1 flex-col gap-2.5 p-5">
           <h3 className="text-base font-bold leading-snug text-slate-900">{title}</h3>
 
-          <p className="text-xl font-extrabold text-slate-900">
-            {formatPrice(service.price)}
-            <span className="ms-1 text-xs font-bold text-slate-500">MAD</span>
-          </p>
+          {SHOW_PRICES ? (
+            <p className="text-xl font-extrabold text-slate-900">
+              {formatAmount(service.price)}
+              <span className="ms-1 text-xs font-bold text-slate-500">MAD</span>
+            </p>
+          ) : (
+            <p className="text-sm font-bold text-orange-700">{priceOnRequest(t)}</p>
+          )}
 
           <ServiceRating service={service} rating={rating} />
 

@@ -192,7 +192,8 @@ const fr = {
         p: [
           `${entity.tradingName} propose des prestations de design graphique, de gestion de ` +
             "réseaux sociaux, de contenu UGC, de photographie, de stratégie marketing et de " +
-            "développement web. Les prix affichés sur le site sont exprimés en dirhams marocains (MAD).",
+            "développement web. Le site n'affiche pas de prix : chaque prestation est chiffrée dans " +
+            "un devis gratuit, en dirhams marocains (MAD), selon le périmètre réel du projet.",
         ],
       },
       {
@@ -200,9 +201,10 @@ const fr = {
         p: [
           "Une commande passée sur le site vaut demande de prestation. Elle devient ferme après " +
             "confirmation écrite de notre part, qui précise le périmètre, le délai et le prix final.",
-          "Le prix affiché est le prix de la prestation décrite. Aucun frais de dossier, de " +
-            "mise en service ou de gestion ne s'y ajoute. Si votre demande sort du périmètre " +
-            "affiché, le supplément est chiffré et accepté par écrit avant que le travail commence.",
+          "Le prix du devis est le prix de la prestation qui y est décrite. Aucun frais de " +
+            "dossier, de mise en service ou de gestion ne s'y ajoute. Si votre demande sort du " +
+            "périmètre devisé, le supplément est chiffré et accepté par écrit avant que le " +
+            "travail commence.",
         ],
       },
       {
@@ -225,7 +227,7 @@ const fr = {
         h: "Révisions",
         p: [
           "Chaque prestation comprend jusqu'à trois séries de modifications, comprises dans le " +
-            "prix affiché. Au-delà, ou si la demande change la nature du travail, un complément " +
+            "prix du devis. Au-delà, ou si la demande change la nature du travail, un complément " +
             "est chiffré avant d'être engagé.",
         ],
       },

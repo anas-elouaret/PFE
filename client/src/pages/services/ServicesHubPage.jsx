@@ -1,6 +1,7 @@
 import { useState, useMemo, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 import {
   ShoppingBag, Tag, Zap, Info,
   ChevronDown, ChevronUp, Grid3X3, Eye,
@@ -249,22 +250,31 @@ export default function ServicesHubPage() {
                     <div>
                       <p className="text-sm font-semibold text-slate-900">{t("services.cartTitle")}</p>
                       <p className="text-xs text-slate-500">
-                        {cartCount === 1 ? t("services.cartCount", { count: cartCount }) : t("services.cartCount_plural", { count: cartCount })} ·
-                        <span className="text-orange-600 font-medium ms-1">{t("services.percentOff", { percent: discountPercent })}</span>
-                        ·
-                        <span className="text-orange-600 font-medium ms-1">
-                          {t("services.saved", { amount: formatPrice(totalPrice - discountedTotal) })}
-                        </span>
+                        {cartCount === 1 ? t("services.cartCount", { count: cartCount }) : t("services.cartCount_plural", { count: cartCount })}
+                        {SHOW_PRICES && (
+                          <>
+                            {" · "}
+                            <span className="text-orange-600 font-medium ms-1">{t("services.percentOff", { percent: discountPercent })}</span>
+                            {" · "}
+                            <span className="text-orange-600 font-medium ms-1">
+                              {t("services.saved", { amount: formatPrice(totalPrice - discountedTotal) })}
+                            </span>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="text-end">
-                      <p className="text-xs text-slate-400 line-through">{formatPrice(totalPrice)} MAD</p>
-                      <p className="text-lg font-extrabold text-slate-900">
-                        {formatPrice(discountedTotal)} MAD
-                      </p>
-                    </div>
+                    {SHOW_PRICES ? (
+                      <div className="text-end">
+                        <p className="text-xs text-slate-400 line-through">{formatPrice(totalPrice)} MAD</p>
+                        <p className="text-lg font-extrabold text-slate-900">
+                          {formatPrice(discountedTotal)} MAD
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="text-end text-sm font-bold text-orange-700">{priceOnRequest(t)}</p>
+                    )}
                     <Button size="sm" variant="gradient" onClick={() => setIsCartOpen(true)}>
                       <ShoppingBag className="w-5 h-5" />
                       {t("cart.title")} ({cartCount})

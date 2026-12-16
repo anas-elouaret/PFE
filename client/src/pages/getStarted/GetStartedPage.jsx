@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate, Link } from "react-router-dom";
@@ -318,9 +319,11 @@ const handleSubmit = async (e) => {
                       <p className="text-sm font-semibold text-slate-900 truncate">{item.serviceName}</p>
                       <p className="text-xs text-slate-500">Qty: {item.quantity ?? 1}</p>
                     </div>
-                    <div className="text-end">
-                      <p className="text-sm font-bold text-orange-700">{formatPrice((item.finalPrice || item.basePrice) * (item.quantity ?? 1))} MAD</p>
-                    </div>
+                    {SHOW_PRICES && (
+                      <div className="text-end">
+                        <p className="text-sm font-bold text-orange-700">{formatPrice((item.finalPrice || item.basePrice) * (item.quantity ?? 1))} MAD</p>
+                      </div>
+                    )}
                     <button onClick={(e) => { e.preventDefault(); console.debug("[GetStarted] removeFromCart", item.cartItemId); removeFromCart(item.cartItemId); }}
                       className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-red-600 hover:bg-red-50 hover:border-red-200 transition-all sm:opacity-0 sm:group-hover:opacity-100">
                       <Trash2 className="w-3.5 h-3.5" />
@@ -539,13 +542,15 @@ const handleSubmit = async (e) => {
                         <span className="text-sm text-slate-700">{item.serviceName}</span>
                         {item.quantity > 1 && <span className="text-xs text-slate-400">x{item.quantity}</span>}
                       </div>
-                      <span className="text-sm font-medium text-orange-700">{formatPrice((item.finalPrice || item.basePrice) * (item.quantity ?? 1))} MAD</span>
+                      {SHOW_PRICES && (
+                        <span className="text-sm font-medium text-orange-700">{formatPrice((item.finalPrice || item.basePrice) * (item.quantity ?? 1))} MAD</span>
+                      )}
                     </div>
                   ))}
                 </div>
 
                 <div className="pt-3 border-t border-slate-200 space-y-1.5">
-                  {discount.eligible && (
+                  {SHOW_PRICES && discount.eligible && (
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-orange-600 font-medium flex items-center gap-1">
                         <Sparkles className="w-3.5 h-3.5" /> {t("cart.discount", { percent: discount.percent })}
@@ -553,7 +558,7 @@ const handleSubmit = async (e) => {
                       <span className="text-orange-600 font-medium">-{formatPrice(discount.discount)} MAD</span>
                     </div>
                   )}
-                  {promoAmount > 0 && appliedPromo && (
+                  {SHOW_PRICES && promoAmount > 0 && appliedPromo && (
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-emerald-600 font-medium flex items-center gap-1">
                         <Tag className="w-3.5 h-3.5" /> {appliedPromo.code} (-{appliedPromo.discount}%)
@@ -563,12 +568,19 @@ const handleSubmit = async (e) => {
                   )}
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-slate-500">{t("cart.total")}</span>
-                    <div className="text-end">
-                      {discount.eligible && <span className="text-xs text-slate-400 line-through me-2">{formatPrice(totalPrice)} MAD</span>}
-                      {promoAmount > 0 && <span className="text-xs text-slate-400 line-through me-2">{formatPrice(baseTotal)} MAD</span>}
-                      <span className="text-lg font-bold text-orange-600">{formatPrice(finalTotal)} MAD</span>
-                    </div>
+                    {SHOW_PRICES ? (
+                      <div className="text-end">
+                        {discount.eligible && <span className="text-xs text-slate-400 line-through me-2">{formatPrice(totalPrice)} MAD</span>}
+                        {promoAmount > 0 && <span className="text-xs text-slate-400 line-through me-2">{formatPrice(baseTotal)} MAD</span>}
+                        <span className="text-lg font-bold text-orange-600">{formatPrice(finalTotal)} MAD</span>
+                      </div>
+                    ) : (
+                      <span className="text-sm font-bold text-orange-700">{priceOnRequest(t)}</span>
+                    )}
                   </div>
+                  {!SHOW_PRICES && (
+                    <p className="pt-1 text-[11px] leading-relaxed text-slate-500">{t("price_quote_note")}</p>
+                  )}
 
                   {/* Promo code */}
                   <div className="pt-2">

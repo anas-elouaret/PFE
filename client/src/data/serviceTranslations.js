@@ -81,6 +81,26 @@ export const serviceTitles = {
   portfolio: { fr: "Site portfolio", ar: "موقع أعمال" },
   "web-complet": { fr: "Site web complet", ar: "موقع إلكتروني كامل" },
   "presence-en-ligne": { fr: "Présence en ligne", ar: "الحضور الرقمي" },
+
+  // Written and AI-built deliverables, added across every family
+  "brand-copy-pack": { fr: "Pack textes de marque", ar: "باقة نصوص العلامة" },
+  "brand-book-written": { fr: "Charte de marque rédigée", ar: "دليل العلامة المكتوب" },
+  "brand-audit": { fr: "Audit de marque", ar: "تدقيق العلامة" },
+  "content-calendar-30": { fr: "Calendrier de contenu 30 jours", ar: "رزنامة محتوى 30 يوم" },
+  "profile-optimization": { fr: "Optimisation du profil", ar: "تحسين الحساب" },
+  "caption-pack": { fr: "Pack de légendes bilingues", ar: "باقة تعليقات بلغتين" },
+  "reels-script-pack": { fr: "Pack de scripts Reels", ar: "باقة سيناريوهات الريلز" },
+  "hook-bank": { fr: "Banque d'accroches", ar: "بنك المقدمات الجذابة" },
+  "creator-brief": { fr: "Brief créateur UGC", ar: "بريف صانع المحتوى" },
+  "product-copy-seo": { fr: "Fiches produits & SEO images", ar: "وصف المنتجات وسيو الصور" },
+  "shot-list-moodboard": { fr: "Shot list & moodboard", ar: "لائحة اللقطات واللوحة المرجعية" },
+  "product-shoot-guide": { fr: "Guide de prise de vue", ar: "دليل تصوير المنتجات" },
+  "competitor-analysis": { fr: "Analyse concurrentielle", ar: "تحليل المنافسين" },
+  "launch-plan-90": { fr: "Plan de lancement 90 jours", ar: "خطة إطلاق 90 يوم" },
+  "personas-messaging": { fr: "Personas & messages clés", ar: "شخصيات الزبناء والرسائل" },
+  "ai-chatbot": { fr: "Chatbot IA pour votre site", ar: "شات بوت ذكي للموقع" },
+  "workflow-automation": { fr: "Automatisation des process", ar: "أتمتة المهام" },
+  "technical-seo-audit": { fr: "Audit SEO technique", ar: "تدقيق سيو تقني" },
 };
 
 /**

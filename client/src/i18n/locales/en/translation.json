@@ -16,10 +16,10 @@
   "hero_badge": "Full-Service Creative Agency",
   "hero_heading1": "Grow Faster.",
   "hero_heading2": "YOU GROW EVERYTHING FASTER",
-  "hero_desc": "Design, social media, UGC, photography and web for Moroccan brands. 46 services at a listed price, delivered in 7 to 14 business days.",
+  "hero_desc": "Design, social media, UGC, photography and web for Moroccan brands. 64 services delivered in 7 to 14 business days, quoted per project.",
   "hero_cta1": "Get Started",
   "hero_cta2": "Explore our services",
-  "hero_desc_sub": "Six service families from one provider, instead of coordinating five. Every price is listed before you ask for a quote, starting at 1,000 MAD.",
+  "hero_desc_sub": "Six service families from one provider, instead of coordinating five. Every project is quoted for free, on its actual scope.",
   "services_title": "Our Services",
   "services_desc": "From content creation to strategic marketing: choose the package that fits your brand's needs.",
   "services_logo_name": "Logo Design",
@@ -37,6 +37,8 @@
   "services_social_feature2": "8 Posts / Month",
   "services_social_feature3": "Community Management",
   "services_social_feature4": "Monthly Analytics",
+  "price_on_request": "On request",
+  "price_quote_note": "Every service is quoted after a first conversation, based on the actual scope.",
   "services_add_to_cart": "Add to Cart",
   "stats_projects": "Projects Delivered",
   "stats_satisfaction": "Client Satisfaction",
@@ -176,7 +178,7 @@
   "why_title": "Why Choose Us",
   "why_subtitle": "Our commitments, in writing: timelines, revisions and payment.",
   "why_feature1_title": "3 rounds of revisions included",
-  "why_feature1_desc": "Every project includes up to three rounds of changes, counted in the listed price. Anything beyond that is quoted before it is started.",
+  "why_feature1_desc": "Every project includes up to three rounds of changes, included in the quote. Anything beyond that is quoted before it is started.",
   "why_feature2_title": "Delivered in 7 to 14 business days",
   "why_feature2_desc": "That is the timeline for most of our projects. The exact date is set at the quote, with milestones, not afterwards.",
   "why_feature3_title": "One point of contact",
@@ -315,7 +317,7 @@
     "web": {
       "heroBadge": "Web development",
       "title": "Web agency in Morocco",
-      "heroDesc": "Brochure sites, e-commerce, redesigns and search optimisation. Listed prices from 1,500 MAD, delivered in 7 to 14 business days."
+      "heroDesc": "Brochure sites, e-commerce, redesigns and search optimisation, delivered in 7 to 14 business days. Quoted per specification."
     },
     "graphic": {
       "heroBadge": "Graphic design",
@@ -599,7 +601,7 @@
     "logout": "Logout",
     "ai_consultant": "AI Consultant"
   },
-  "footer_tagline": "Design, social media, UGC, photography and web for Moroccan brands. 46 services, starting at 1,000 MAD.",
+  "footer_tagline": "Design, social media, UGC, photography and web for Moroccan brands. 64 services, quoted per project.",
   "footer_privacy": "Privacy Policy",
   "footer_terms": "Terms of Service",
   "footer_start_project": "Start a Project",
@@ -801,8 +803,8 @@
   "contact_consent": "Your name, email and message are stored only so we can reply. Detail and deletion: <privacy>privacy policy</privacy>.",
   "catalog": {
     "pretitle": "Full catalogue",
-    "title": "Every service, at the listed price",
-    "description": "46 services in six families, from 1,000 to 20,000 MAD. Filter by category or budget, add to the basket, and get a priced quote."
+    "title": "Every service we offer",
+    "description": "64 services in six families. Filter by category, add what you need, and get a priced quote."
   },
   "skip_to_content": "Skip to content",
   "notifications": {
@@ -814,7 +816,7 @@
   "pricing": {
     "pretitle": "Packages",
     "title": "Packages built for getting started",
-    "description": "Several services together at one price, with the same timeline and the same revisions as buying them separately."
+    "description": "Several services together in one quote, with the same timeline and the same revisions as buying them separately."
   },
   "hero_h1": "Digital agency in Morocco"
 }

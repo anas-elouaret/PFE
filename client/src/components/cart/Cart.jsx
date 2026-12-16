@@ -7,6 +7,7 @@ import {
 import { useCart } from "../../context/CartContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { Button } from "../ui";
+import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 
 function formatPrice(amount) {
   return new Intl.NumberFormat("fr-FR").format(Math.round(amount));
@@ -113,21 +114,23 @@ function CartItem({ item, onRemove, onQuantityChange }) {
                 </button>
               </div>
 
-              <div className="text-end">
-                <motion.span
-                  key={lineTotal}
-                  initial={{ scale: 1.1 }}
-                  animate={{ scale: 1 }}
-                  className="text-sm font-bold text-cyan-400 tabular-nums"
-                >
-                  {formatPrice(lineTotal)} MAD
-                </motion.span>
-                {qty > 1 && (
-                  <div className="text-[10px] text-zinc-600">
-                    {formatPrice(unitPrice)} MAD / unit
-                  </div>
-                )}
-              </div>
+              {SHOW_PRICES && (
+                <div className="text-end">
+                  <motion.span
+                    key={lineTotal}
+                    initial={{ scale: 1.1 }}
+                    animate={{ scale: 1 }}
+                    className="text-sm font-bold text-cyan-400 tabular-nums"
+                  >
+                    {formatPrice(lineTotal)} MAD
+                  </motion.span>
+                  {qty > 1 && (
+                    <div className="text-[10px] text-zinc-600">
+                      {formatPrice(unitPrice)} MAD / unit
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -275,32 +278,45 @@ export default function Cart() {
                   {t("cart.summary")}
                 </h3>
 
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-zinc-400">{t("cart.subtotal")}</span>
-                    <span className="text-zinc-200 font-medium tabular-nums">
-                      {formatPrice(totalPrice)} MAD
-                    </span>
-                  </div>
+                {SHOW_PRICES ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-zinc-400">{t("cart.subtotal")}</span>
+                      <span className="text-zinc-200 font-medium tabular-nums">
+                        {formatPrice(totalPrice)} MAD
+                      </span>
+                    </div>
 
-                  <div className="border-t border-white/[0.06]" />
+                    <div className="border-t border-white/[0.06]" />
 
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-white">{t("cart.total")}</span>
-                    <motion.span
-                      key={finalTotal}
-                      initial={{ scale: 1.1 }}
-                      animate={{ scale: 1 }}
-                      /* The total is the number the customer is deciding on.
-                         It was transparent text over a three-stop gradient,
-                         which costs contrast on the one figure that must be
-                         unmistakable. Solid, and a step larger than the label. */
-                      className="text-2xl font-extrabold tabular-nums text-white"
-                    >
-                      {formatPrice(finalTotal)} MAD
-                    </motion.span>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-semibold text-white">{t("cart.total")}</span>
+                      <motion.span
+                        key={finalTotal}
+                        initial={{ scale: 1.1 }}
+                        animate={{ scale: 1 }}
+                        /* The total is the number the customer is deciding on.
+                           It was transparent text over a three-stop gradient,
+                           which costs contrast on the one figure that must be
+                           unmistakable. Solid, and a step larger than the label. */
+                        className="text-2xl font-extrabold tabular-nums text-white"
+                      >
+                        {formatPrice(finalTotal)} MAD
+                      </motion.span>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  /* Prices are hidden on the public site (config/pricing.js). The
+                     basket is the list of services the visitor picked; the amount
+                     is quoted after a first conversation. */
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-semibold text-white">{t("cart.total")}</span>
+                      <span className="text-base font-extrabold text-orange-300">{priceOnRequest(t)}</span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed text-zinc-500">{t("price_quote_note")}</p>
+                  </div>
+                )}
 
                 <div className="mt-5 space-y-2.5">
                   <Button

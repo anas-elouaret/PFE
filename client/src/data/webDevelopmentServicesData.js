@@ -104,6 +104,58 @@ export const services = [
       "Optimisé mobile",
     ],
   },
+
+  // ─── AI and automation builds ────────────────────────────────────────
+  // Software, not documents: these are built, tested and handed over
+  // running, like the rest of this family.
+  {
+    id: "ai-chatbot",
+    title: "AI Chatbot for Your Site",
+    description: "An assistant on your own site that answers from your services, your prices and your pages, and hands a lead over with the details filled in.",
+    price: 6000,
+    category: "web-development",
+    icon: "🤖",
+    tags: ["ai", "chatbot", "support", "leads"],
+    features: [
+      "Answers drawn from your own content, not from general knowledge",
+      "A written fallback for every question it cannot answer",
+      "Captures name, need and contact, and emails them to you",
+      "French, Moroccan Arabic and English in the same conversation",
+      "A monthly cost estimate before anything is switched on",
+    ],
+  },
+  {
+    id: "workflow-automation",
+    title: "Workflow Automation",
+    description: "The repeated parts of your week, automated: quote replies, follow-ups, order entries and a weekly report that writes itself.",
+    price: 4500,
+    category: "web-development",
+    icon: "⚙️",
+    tags: ["automation", "operations", "reporting"],
+    features: [
+      "Up to three workflows mapped with you before anything is built",
+      "Form, order or message routed automatically where it belongs",
+      "Follow-up sequences that stop when a human replies",
+      "A weekly summary mailed to you, built from your real data",
+      "Documentation so the automation is not a black box",
+    ],
+  },
+  {
+    id: "technical-seo-audit",
+    title: "Technical SEO Audit",
+    description: "Why your site is not appearing, checked against the live pages: indexing, speed, structured data, and what to fix in what order.",
+    price: 3000,
+    category: "web-development",
+    icon: "📈",
+    tags: ["seo", "audit", "performance", "indexing"],
+    features: [
+      "Indexing checked page by page, with what Google actually sees",
+      "Core Web Vitals measured, not estimated",
+      "Titles, descriptions, canonicals and hreflang reviewed",
+      "Structured data validated against what the page shows",
+      "A fix list ordered by impact, each item with the exact change",
+    ],
+  },
 ];
 
 export const bundles = [

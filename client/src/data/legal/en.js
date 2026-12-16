@@ -172,7 +172,8 @@ const en = {
         p: [
           `${entity.tradingName} provides graphic design, social media management, UGC content, ` +
             "photography, marketing strategy and web development. Prices shown on the site are " +
-            "in Moroccan dirhams (MAD).",
+            "The site does not list prices: every service is quoted for free, in Moroccan " +
+            "dirhams (MAD), on the actual scope of the project.",
         ],
       },
       {
@@ -180,7 +181,7 @@ const en = {
         p: [
           "An order placed on the site is a request for work. It becomes firm once we confirm it " +
             "in writing, setting out scope, timeline and final price.",
-          "The price shown is the price of the service described. No file fee, setup fee or " +
+          "The quoted price is the price of the service the quote describes. No file fee, setup fee or " +
             "handling fee is added to it. If your request falls outside the scope shown, the " +
             "difference is quoted and agreed in writing before any work starts.",
         ],
@@ -203,7 +204,7 @@ const en = {
       {
         h: "Revisions",
         p: [
-          "Each service includes up to three rounds of changes, within the listed price. Beyond " +
+          "Each service includes up to three rounds of changes, within the quoted price. Beyond " +
             "that, or where a request changes the nature of the work, the extra is quoted before " +
             "it is started.",
         ],

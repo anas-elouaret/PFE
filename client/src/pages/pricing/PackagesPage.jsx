@@ -4,12 +4,13 @@ import { ShoppingCart } from "lucide-react";
 import { packageItems } from "../../components/hybrid/hybridData";
 import { ScrollReveal, StaggerContainer, HoverGlow } from "../../components/animations";
 import useSeo from "../../hooks/useSeo";
+import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 
 export default function PackagesPage() {
   useSeo({
-    title: "Packs et tarifs",
+    title: "Nos packs",
     description:
-      "Nos packs de services digitaux et leurs tarifs, pensés pour les marques et entrepreneurs au Maroc.",
+      "Nos packs de services digitaux pour les marques et entrepreneurs au Maroc. Chaque pack est chiffré après un premier échange, selon le périmètre réel.",
     path: "/packages",
   });
 
@@ -35,7 +36,9 @@ export default function PackagesPage() {
                 </span>
               )}
               <h2 className="text-xl font-bold tracking-tight text-slate-900">{pack.name}</h2>
-              <p className="mt-3 text-4xl font-black tracking-tight text-slate-900">{pack.price}</p>
+              <p className={SHOW_PRICES ? "mt-3 text-4xl font-black tracking-tight text-slate-900" : "mt-3 text-xl font-black tracking-tight text-orange-700"}>
+                {SHOW_PRICES ? pack.price : priceOnRequest(t)}
+              </p>
               <ul className="mt-5 space-y-2 text-sm text-slate-600">
                 {pack.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2">

@@ -1,4 +1,5 @@
 import { ORIGIN } from "../hooks/useSeo";
+import { SHOW_PRICES } from "../config/pricing";
 
 /**
  * Structured data for a service family page.
@@ -7,11 +8,12 @@ import { ORIGIN } from "../hooks/useSeo";
  * page's own data file, so the prices a search engine is told are the prices
  * on the page. Anything else drifts the first time a price changes, and a
  * price in structured data that does not match the page is a manual action,
- * not a ranking boost.
+ * not a ranking boost. That is also why no offer carries a price while
+ * SHOW_PRICES is false: the page shows none, so neither may Google.
  */
 export function buildServiceSchema({ name, description, path, services = [] }) {
   const url = `${ORIGIN}${path}`;
-  const priced = services.filter((s) => typeof s.price === "number");
+  const priced = SHOW_PRICES ? services.filter((s) => typeof s.price === "number") : [];
 
   return {
     "@context": "https://schema.org",

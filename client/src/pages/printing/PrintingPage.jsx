@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { printingItems } from "../../components/hybrid/hybridData";
 import useSeo from "../../hooks/useSeo";
+import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 
 export default function PrintingPage() {
   useSeo({
@@ -22,7 +23,9 @@ export default function PrintingPage() {
             <div className="mb-4 h-24 rounded-xl bg-gradient-to-br from-orange-100 to-orange-50/50" />
             <h2 className="text-lg font-bold text-slate-900">{item.title}</h2>
             <p className="mt-1 text-sm text-slate-600">{item.desc}</p>
-            <p className="mt-2 text-2xl font-black tracking-tighter text-slate-900">{item.price}</p>
+            <p className={SHOW_PRICES ? "mt-2 text-2xl font-black tracking-tighter text-slate-900" : "mt-2 text-sm font-bold text-orange-700"}>
+              {SHOW_PRICES ? item.price : priceOnRequest(t)}
+            </p>
           </article>
         ))}
       </div>

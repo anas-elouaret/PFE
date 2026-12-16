@@ -121,6 +121,56 @@ export const services = [
       "Unit economics analysis",
     ],
   },
+
+  // ─── Research and planning documents (AI research workflow) ───────────
+  {
+    id: "competitor-analysis",
+    title: "Competitor Analysis",
+    description: "Five competitors examined in writing: how they position themselves, what they charge, what they say, and the gap you can take.",
+    price: 3000,
+    category: "marketing-strategy",
+    icon: "🔬",
+    tags: ["research", "competitors", "positioning"],
+    features: [
+      "Five competitors chosen with you, each reviewed in depth",
+      "Their positioning, offers and public pricing, with sources",
+      "The message each one leads with, and who it speaks to",
+      "A side-by-side table of where you are stronger and weaker",
+      "The gap in the market, and what it would take to own it",
+    ],
+  },
+  {
+    id: "launch-plan-90",
+    title: "90-Day Launch Plan",
+    description: "A dated plan for a launch: what happens each week, on which channel, with the content and the numbers to watch.",
+    price: 4000,
+    category: "marketing-strategy",
+    icon: "🚀",
+    tags: ["launch", "plan", "roadmap"],
+    features: [
+      "Three phases: pre-launch, launch week, and the 60 days after",
+      "A weekly schedule naming channel, content and owner",
+      "The offer and the messages that carry each phase",
+      "Two or three numbers to judge it by, and when to check them",
+      "What to do if week two underperforms, decided in advance",
+    ],
+  },
+  {
+    id: "personas-messaging",
+    title: "Personas & Key Messages",
+    description: "Who you are selling to, in writing: their situation, what stops them buying, and the exact sentences that answer it.",
+    price: 2500,
+    category: "marketing-strategy",
+    icon: "🎯",
+    tags: ["personas", "messaging", "positioning"],
+    features: [
+      "Two or three personas built from your real customers, not invented",
+      "The objection each one raises, and the answer to it",
+      "A message hierarchy: the one line, then the three proofs",
+      "Wording for your site, your ads and your sales replies",
+      "A short list of the words to stop using",
+    ],
+  },
 ];
 
 export const bundles = [

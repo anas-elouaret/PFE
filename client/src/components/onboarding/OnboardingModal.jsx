@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -536,9 +537,11 @@ export default function OnboardingModal({ open, onClose }) {
                                         <div className="text-sm font-medium text-white truncate">
                                           {item.serviceName}
                                         </div>
-                                        <div className="text-[11px] text-zinc-500 mt-0.5">
-                                          {formatPrice(unitPrice)} MAD / unit
-                                        </div>
+                                        {SHOW_PRICES && (
+                                          <div className="text-[11px] text-zinc-500 mt-0.5">
+                                            {formatPrice(unitPrice)} MAD / unit
+                                          </div>
+                                        )}
                                       </div>
                                       <div className="flex items-center gap-1.5">
                                         <button
@@ -568,9 +571,11 @@ export default function OnboardingModal({ open, onClose }) {
                                           <Plus className="w-3 h-3" />
                                         </button>
                                       </div>
-                                      <div className="text-sm font-semibold text-cyan-400 w-20 text-end tabular-nums">
-                                        {formatPrice(lineTotal)} MAD
-                                      </div>
+                                      {SHOW_PRICES && (
+                                        <div className="text-sm font-semibold text-cyan-400 w-20 text-end tabular-nums">
+                                          {formatPrice(lineTotal)} MAD
+                                        </div>
+                                      )}
                                       <button
                                         onClick={() => removeFromCart(item.cartItemId)}
                                         className="w-7 h-7 flex items-center justify-center rounded-lg bg-white/[0.03] border border-white/[0.05] text-zinc-500 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20 transition-all"
@@ -717,18 +722,24 @@ export default function OnboardingModal({ open, onClose }) {
                                             x{item.quantity ?? 1}
                                           </span>
                                         </span>
-                                        <span className="text-cyan-400 font-medium tabular-nums ms-2 shrink-0">
-                                          {formatPrice(lineTotal)} MAD
-                                        </span>
+                                        {SHOW_PRICES && (
+                                          <span className="text-cyan-400 font-medium tabular-nums ms-2 shrink-0">
+                                            {formatPrice(lineTotal)} MAD
+                                          </span>
+                                        )}
                                       </div>
                                     );
                                   })}
                                 </div>
                                 <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between">
                                   <span className="text-sm font-semibold text-white">{t("cart.total")}</span>
-                                  <span className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 tabular-nums">
-                                    {formatPrice(totalPrice)} MAD
-                                  </span>
+                                  {SHOW_PRICES ? (
+                                    <span className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 tabular-nums">
+                                      {formatPrice(totalPrice)} MAD
+                                    </span>
+                                  ) : (
+                                    <span className="text-base font-bold text-orange-300">{priceOnRequest(t)}</span>
+                                  )}
                                 </div>
                               </div>
                             )}
