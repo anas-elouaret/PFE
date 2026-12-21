@@ -79,6 +79,18 @@ const serviceAssets = {
     visualCore: "Competitive Landscape – comparison matrix and SWOT board",
     url: `${BASE}photo-1507925921958-8a62f3d1a50d?${QUALITY}`,
   },
+  "launch-plan-90": {
+    visualCore: "Launch Timeline – monthly planner open across three months",
+    url: `${BASE}photo-1435527173128-983b87201f4d?${QUALITY}`,
+  },
+  "workflow-automation": {
+    visualCore: "Automated Reporting – laptop showing a live operations view",
+    url: `${BASE}photo-1608222351212-18fe0ec7b13b?${QUALITY}`,
+  },
+  "technical-seo-audit": {
+    visualCore: "Performance Graphs – web vitals and traffic curves on screen",
+    url: `${BASE}photo-1551288049-bebda4e38f71?${QUALITY}`,
+  },
   "content-strategy": {
     visualCore: "Editorial Blueprint – content pillars, topics, and channel plan",
     url: `${BASE}photo-1434030216411-0b793f4b4173?${QUALITY}`,
@@ -211,104 +223,10 @@ const serviceAssets = {
     visualCore: "Brief on the Desk – workspace set up with notebooks and stationery",
     url: `${BASE}photo-1590102425712-1c28a0d6b85b?${QUALITY}`,
   },
-  "competitor-analysis": {
-    visualCore: "Competitive Landscape – comparison matrix and SWOT board",
-    url: `${BASE}photo-1507925921958-8a62f3d1a50d?${QUALITY}`,
-  },
-  "content-strategy": {
-    visualCore: "Editorial Blueprint – content pillars, topics, and channel plan",
-    url: `${BASE}photo-1434030216411-0b793f4b4173?${QUALITY}`,
-  },
-  "funnel-strategy": {
-    visualCore: "Conversion Funnel – awareness-to-retention pipeline visualization",
-    url: `${BASE}photo-1460925895917-afdab827c52f?${QUALITY}`,
-  },
-  "launch-strategy": {
-    visualCore: "Go-To-Market Launch – product reveal and campaign timeline",
-    url: `${BASE}photo-1519389950473-47ba0277781c?${QUALITY}`,
-  },
-  "growth-strategy": {
-    visualCore: "Growth Trajectory – scaling metrics and hockey-stick chart",
-    url: `${BASE}photo-1620325867502-221cfb5faa5f?${QUALITY}`,
-  },
 
   // ─── UGC CONTENT ────────────────────────────────────────────────
-  "tiktok-videos": {
-    visualCore: "TikTok Creator Setup – ring light, phone tripod, behind-the-scenes",
-    url: `${BASE}photo-1764162051343-73cff9ec72f7?${QUALITY}`,
-  },
-  "instagram-reels": {
-    visualCore: "Reels Production – dynamic framing with music waveform overlay",
-    // Was photo-1611162616475: the 3D YouTube logo, same series as the
-    // Instagram icons already pulled. Replaced with a real shoot setup.
-    url: `${BASE}photo-1764013003144-2e367f91c690?${QUALITY}`,
-  },
-  "product-reviews": {
-    visualCore: "Honest Review Setup – product on clean background with review card",
-    url: `${BASE}photo-1633533452148-a9657d2c9a5f?${QUALITY}`,
-  },
-  "unboxing-videos": {
-    visualCore: "Unboxing Experience – packaging tear with product reveal moment",
-    url: `${BASE}photo-1585221330389-24fb30535ec7?${QUALITY}`,
-  },
-  "lifestyle-videos": {
-    visualCore: "Authentic Lifestyle – natural product integration in real-world scene",
-    url: `${BASE}photo-1758273238952-9f9521504c7d?${QUALITY}`,
-  },
-  "storytelling-ads": {
-    visualCore: "Narrative Ad Production – storyboard with emotional arc frames",
-    url: `${BASE}photo-1432888498266-38ffec3eaf0a?${QUALITY}`,
-  },
-  "tutorial-videos": {
-    visualCore: "How-To Content – step-by-step demonstration with tool close-up",
-    url: `${BASE}photo-1764664035133-0d2ca12016dd?${QUALITY}`,
-  },
-  "before-after": {
-    visualCore: "Transformation Comparison – split-screen before/after result",
-    // url removed: the photo it pointed at returns 404
-  },
 
   // ─── PHOTOGRAPHY ────────────────────────────────────────────────
-  "product-photography": {
-    visualCore: "Studio Product Shot – professional lighting with focus on texture",
-    url: `${BASE}photo-1542038784456-1ea8e935640e?${QUALITY}`,
-  },
-  "lifestyle-photography": {
-    visualCore: "Candid Lifestyle – natural light portrait in authentic setting",
-    url: `${BASE}photo-1512813498716-3e640fed3f39?${QUALITY}`,
-  },
-  "corporate-photography": {
-    visualCore: "Corporate Headshot – professional portrait with office backdrop",
-    url: `${BASE}photo-1573164713714-d95e436ab8d6?${QUALITY}`,
-  },
-  "event-photography": {
-    visualCore: "Event Coverage – keynote speaker with audience in conference hall",
-    url: `${BASE}photo-1505373877841-8d25f7d46678?${QUALITY}`,
-  },
-  "food-photography": {
-    visualCore: "Food Styling – overhead flat lay of plated dish with props",
-    url: `${BASE}photo-1467003909585-2f8a72700288?${QUALITY}`,
-  },
-  "ecommerce-photography": {
-    visualCore: "E-Commerce Catalog – consistent product isolation on white",
-    url: `${BASE}photo-1556742049-0cfed4f6a45d?${QUALITY}`,
-  },
-  "fashion-photography": {
-    visualCore: "Editorial Fashion – dramatic lighting with styled lookbook composition",
-    url: `${BASE}photo-1469334031218-e382a71b716b?${QUALITY}`,
-  },
-  "real-estate-photography": {
-    visualCore: "Interior Architecture – wide-angle room with natural light",
-    url: `${BASE}photo-1560448204-e02f11c3d0e2?${QUALITY}`,
-  },
-  "portrait-photography": {
-    visualCore: "Portrait Session – professional depth-of-field with subject focus",
-    url: `${BASE}photo-1519699047748-de8e457a634e?${QUALITY}`,
-  },
-  "architectural-photography": {
-    visualCore: "Structural Architecture – geometric lines of modern facade",
-    url: `${BASE}photo-1518005020951-eccb494ad742?${QUALITY}`,
-  },
 
 };
 
