@@ -219,11 +219,16 @@ export default function HomePage() {
       {/* âââ WHY CHOOSE US âââ */}
       <WhyChooseUsSection />
 
+      {/* A dotted band instead of a grey line: see .halftone-rule */}
+      <div className="halftone-rule" aria-hidden="true" />
+
       {/* âââ WORKFLOW âââ */}
       <WorkflowSection />
 
       {/* âââ DELIVERABLES âââ */}
       <DeliverablesSection />
+
+      <div className="halftone-rule" aria-hidden="true" />
 
       {/* âââ FAQ âââ */}
       <FaqSection />

@@ -457,6 +457,63 @@ body::before {
     linear-gradient(180deg, rgba(255,255,255,0.02), transparent 70%);
 }
 
+/* ── Blueprint grid ─────────────────────────────────────────
+   A drafting grid behind a section: a fine 28px rule with a heavier one
+   every 140px, in the brand blue at an alpha low enough that it reads as
+   paper rather than as a table. Four linear gradients, no image.
+
+   The mask fades it out towards the edges, so the section does not end in
+   a hard rectangle of grid. Children are lifted to z-index 1 because the
+   grid sits above the section's own background colour, not behind it. */
+.blueprint-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.blueprint-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(59, 130, 246, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.13) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 68% at 50% 44%, #000 38%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 68% at 50% 44%, #000 38%, transparent 100%);
+}
+
+.blueprint-grid > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Halftone rule ──────────────────────────────────────────
+   A section divider that is a band of dots thinning out at both ends,
+   instead of the grey 1px line every template uses. One radial gradient
+   tiled at 10px, masked vertically so it has no edges of its own. */
+.halftone-rule {
+  height: 3.5rem;
+  background-image: radial-gradient(circle at center, rgba(15, 23, 42, 0.22) 1.05px, transparent 1.15px);
+  background-size: 10px 10px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 50%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 50%, transparent);
+}
+
+[data-theme="dark"] .halftone-rule {
+  background-image: radial-gradient(circle at center, rgba(226, 232, 240, 0.16) 1.05px, transparent 1.15px);
+}
+
+/* The grid and the rule are decoration with no meaning: a reader who turns
+   off backgrounds, or prints the page, loses nothing. */
+@media print {
+  .blueprint-grid::before,
+  .halftone-rule { display: none; }
+}
+
 .scene-grid {
   position: relative;
   width: 100%;

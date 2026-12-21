@@ -13,7 +13,7 @@ export default function WorkflowSection() {
   const { t } = useTranslation();
 
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="blueprint-grid py-16 sm:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-12 sm:mb-16"
