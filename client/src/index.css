@@ -441,8 +441,10 @@ body::before {
 
    The noise is an inline SVG feTurbulence, about 300 bytes in the
    stylesheet: no image request and no measurable page weight. Its
-   strength lives in the SVG's own opacity, kept low enough (0.05 dark,
-   0.018 light) that it does not touch text contrast; on white the same
+   strength lives in the SVG's own opacity. 0.10 on dark and 0.03 on light:
+   measured on production, 0.05 gave a texture of 1.0 grey level out of 255,
+   which is at the edge of perception, and 0.10 lands near 2, the usual
+   sweet spot for grain. Still far too little to touch text contrast; on white the same
    grain at full strength reads as dirt rather than texture. */
 body::after {
   content: "";
@@ -453,13 +455,13 @@ body::after {
   background-repeat: repeat;
   background-size: 180px 180px;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.10'/%3E%3C/svg%3E");
 }
 
 [data-theme="light"] body::after,
 html:not([data-theme="dark"]) body::after {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.018'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
 @media print {
