@@ -430,31 +430,40 @@ body::before {
     radial-gradient(circle at 75% 40%, rgba(59, 130, 246, 0.04), transparent 32%);
 }
 
-/* Film grain over the background gradients.
-   A plain CSS radial gradient bands: the steps between its stops show as
-   rings on a wide dark surface, which is what makes a default gradient read
-   as a template. A fine noise layer on top breaks the bands up and the
-   gradient reads as a surface instead.
+/* ── Film grain ─────────────────────────────────────────────
+   Every section paints its own flat colour, and a wide flat surface is
+   what makes a page read as a template. A fine noise layer over the whole
+   viewport gives those surfaces a texture, the way grain does in film.
 
-   The noise is an inline SVG feTurbulence — about 300 bytes in the
-   stylesheet, no image request, no extra page weight. The strength lives in
-   the SVG's own opacity, so the layer itself stays at full opacity and does
-   not dim the gradients under it. It sits on the fixed background element
-   only, never over text. */
-.bg-scene::before {
+   It goes on body::after, fixed and pointer-events:none, because the
+   element the site used to have for a background (.bg-scene) is never
+   mounted — the grain sat in dead CSS before this.
+
+   The noise is an inline SVG feTurbulence, about 300 bytes in the
+   stylesheet: no image request and no measurable page weight. Its
+   strength lives in the SVG's own opacity, kept low enough (0.05 dark,
+   0.018 light) that it does not touch text contrast; on white the same
+   grain at full strength reads as dirt rather than texture. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
   background-repeat: repeat;
+  background-size: 180px 180px;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.19'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgba(255,255,255,0.02), transparent 70%);
-  background-size: 180px 180px, auto;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
-/* On the light theme the same grain reads as dirt: the eye sees dark specks
-   on white rather than texture on colour. Roughly a third of the strength. */
-[data-theme="light"] .bg-scene::before {
+[data-theme="light"] body::after,
+html:not([data-theme="dark"]) body::after {
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.07'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgba(255,255,255,0.02), transparent 70%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.018'/%3E%3C/svg%3E");
+}
+
+@media print {
+  body::after { display: none; }
 }
 
 /* ── Blueprint grid ─────────────────────────────────────────
