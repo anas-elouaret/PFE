@@ -398,7 +398,12 @@ body::before {
   pointer-events: none;
 }
 
-/* ── Background Scene ───────────────────────────────────── */
+/* ── Background Scene ─────────────────────────────────────
+   NOT RENDERED. BackgroundScene.jsx is imported by nothing, so nothing in
+   the app carries .bg-scene and every rule below is inert. Kept on
+   purpose. Do not attach anything new here expecting to see it — the film
+   grain was put on .bg-scene first and shipped invisible twice. Anything
+   meant to cover the page goes on body::after (see Film grain below). */
 .bg-scene {
   position: fixed;
   inset: 0;

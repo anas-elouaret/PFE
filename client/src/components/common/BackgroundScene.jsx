@@ -1,3 +1,6 @@
+// NOT MOUNTED. Nothing imports this component, so .bg-scene never reaches
+// the DOM and the .bg-scene rules in index.css are inert. Kept on purpose.
+// Mount it before relying on anything styled through .bg-scene.
 const sceneItems = [
   { id: "sphere-1", type: "sphere", left: "8%", top: "12%", z: "2rem", size: "6.2rem", delay: "0s" },
   { id: "cube-1", type: "cube", left: "18%", top: "68%", z: "4rem", size: "4.8rem", delay: "2.0s" },
