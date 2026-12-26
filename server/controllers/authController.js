@@ -28,6 +28,13 @@ const clearTokenCookie = (res) => {
   });
 };
 
+// The reset link carries the raw token; the database keeps only its hash.
+// Stored raw, anyone who ever reads the users collection — a backup, a leak,
+// a stray export — could reset the password of every account with a pending
+// request. SHA-256 is right here: the token is 32 random bytes, so there is
+// nothing to brute-force, and the lookup stays a single indexed query.
+const hashToken = (token) => crypto.createHash("sha256").update(token).digest("hex");
+
 const signup = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -216,7 +223,7 @@ const forgotPassword = async (req, res) => {
     }
 
     const resetToken = crypto.randomBytes(32).toString("hex");
-    user.resetPasswordToken = resetToken;
+    user.resetPasswordToken = hashToken(resetToken);
     user.resetPasswordExpires = new Date(Date.now() + 60 * 60 * 1000);
     await user.save();
 
@@ -249,7 +256,7 @@ const resetPassword = async (req, res) => {
     }
 
     const user = await User.findOne({
-      resetPasswordToken: token,
+      resetPasswordToken: hashToken(token),
       resetPasswordExpires: { $gt: new Date() },
     });
 

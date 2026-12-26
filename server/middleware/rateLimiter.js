@@ -1,37 +1,54 @@
-const store = new Map();
+const RateLimit = require("../models/RateLimit");
 
-const CLEANUP_INTERVAL = 60000;
-const MAX_ENTRIES = 10000;
-
-setInterval(() => {
-  const now = Date.now();
-  if (store.size > MAX_ENTRIES) {
-    store.clear();
-    return;
-  }
-  for (const [key, timestamps] of store.entries()) {
-    const valid = timestamps.filter((t) => now - t < 60000);
-    if (valid.length === 0) store.delete(key);
-    else store.set(key, valid);
-  }
-}, CLEANUP_INTERVAL);
-
+// Rate limiting that survives serverless.
+//
+// The previous version counted in a module-level Map. On Vercel every
+// invocation can land in a fresh function instance with its own memory, so
+// the count restarted constantly and the limit never actually bit — the five
+// sign-in attempts a minute and the twenty chat messages a minute were both
+// decoration. The count now lives in Mongo, which every one of these routes
+// already talks to.
+//
+// One document per caller, route and window, keyed by the window's start, so
+// a new window is a new document and nothing is ever reset in place. A TTL
+// index deletes expired documents, which also replaces the setInterval the
+// old version left running in every instance.
 const rateLimiter = ({ windowMs = 60000, max = 10, message = "Too many requests" } = {}) => {
-  return (req, res, next) => {
-    const ip = req.ip || req.socket?.remoteAddress || "unknown";
-    const key = `${ip}:${req.path}`;
+  return async (req, res, next) => {
+    // Behind Vercel the socket address is the proxy's, so the real caller is
+    // the first entry of x-forwarded-for. Express's req.ip gives the same
+    // when trust proxy is set; this works either way.
+    const forwarded = req.headers["x-forwarded-for"];
+    const ip =
+      (typeof forwarded === "string" && forwarded.split(",")[0].trim()) ||
+      req.ip ||
+      req.socket?.remoteAddress ||
+      "unknown";
+
     const now = Date.now();
+    const windowStart = Math.floor(now / windowMs) * windowMs;
+    const key = `${ip}:${req.path}:${windowStart}`;
 
-    if (!store.has(key)) {
-      store.set(key, []);
-    }
+    try {
+      const doc = await RateLimit.findOneAndUpdate(
+        { key },
+        {
+          $inc: { count: 1 },
+          $setOnInsert: { expiresAt: new Date(windowStart + windowMs) },
+        },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      ).lean();
 
-    const timestamps = store.get(key).filter((t) => now - t < windowMs);
-    timestamps.push(now);
-    store.set(key, timestamps);
-
-    if (timestamps.length > max) {
-      return res.status(429).json({ message });
+      if (doc.count > max) {
+        const retryAfter = Math.ceil((windowStart + windowMs - now) / 1000);
+        res.set("Retry-After", String(retryAfter));
+        return res.status(429).json({ message });
+      }
+    } catch (error) {
+      // A database problem must not lock every visitor out of the site. The
+      // request goes through, and the failure is logged so it is visible in
+      // the runtime logs rather than silently disabling the limit forever.
+      console.warn("Rate limiter unavailable, allowing request:", error.message);
     }
 
     next();

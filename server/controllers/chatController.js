@@ -59,6 +59,25 @@ growstackagency@gmail.com — +212 631-711680 — Instagram @ste_2m.
 ## BASE DE CONNAISSANCES OFFICIELLE (seule source de vérité)
 {INJECTED_CONTEXT}`;
 
+// What the visitor sends is what we pay OpenAI to read. max_tokens caps the
+// model's answer, not the question, so an unbounded messages array meant one
+// request with a few hundred thousand characters could run up a real bill.
+// Ten turns and 2,000 characters each is more than the advisor ever needs.
+const MAX_TURNS = 10;
+const MAX_CHARS_PER_MESSAGE = 2000;
+const MAX_TOTAL_CHARS = 8000;
+
+// Returns the messages to forward, or null when the request is too large to
+// be a real conversation.
+function capConversation(messages) {
+  const recent = messages.slice(-MAX_TURNS).map((m) => ({
+    role: m.role === "assistant" ? "assistant" : "user",
+    content: String(m.content ?? "").slice(0, MAX_CHARS_PER_MESSAGE),
+  }));
+  const total = recent.reduce((n, m) => n + m.content.length, 0);
+  return total > MAX_TOTAL_CHARS ? null : recent;
+}
+
 function getLatestUserMessage(messages) {
   for (let i = messages.length - 1; i >= 0; i--) {
     if (messages[i].role === "user") return messages[i].content;
@@ -98,6 +117,11 @@ exports.chat = async (req, res) => {
       return res.status(400).json({ message: "Messages array is required" });
     }
 
+    const capped = capConversation(messages);
+    if (!capped) {
+      return res.status(413).json({ message: "Message too long. Please shorten it." });
+    }
+
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) {
       console.error("OPENAI_API_KEY is not set in .env");
@@ -111,14 +135,14 @@ exports.chat = async (req, res) => {
     }
 
     const openai = new OpenAI({ apiKey });
-    const latestMessage = getLatestUserMessage(messages);
+    const latestMessage = getLatestUserMessage(capped);
     const systemPrompt = buildSystemPrompt(SYSTEM_PROMPT_BASE, latestMessage);
 
     const completion = await openai.chat.completions.create({
       model: "gpt-4o-mini",
       messages: [
         { role: "system", content: systemPrompt },
-        ...messages.map((m) => ({ role: m.role, content: m.content })),
+        ...capped,
       ],
       response_format: { type: "json_object" },
       temperature: 0.3,
@@ -171,6 +195,11 @@ exports.chatStream = async (req, res) => {
       return res.status(400).json({ message: "Messages array is required" });
     }
 
+    const capped = capConversation(messages);
+    if (!capped) {
+      return res.status(413).json({ message: "Message too long. Please shorten it." });
+    }
+
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) {
       console.error("OPENAI_API_KEY is not set in .env");
@@ -185,14 +214,14 @@ exports.chatStream = async (req, res) => {
 
     const openai = new OpenAI({ apiKey });
 
-    const latestMessage = getLatestUserMessage(messages);
+    const latestMessage = getLatestUserMessage(capped);
     const systemPrompt = buildSystemPrompt(STREAM_SYSTEM_PROMPT_BASE, latestMessage);
 
     const stream = await openai.chat.completions.create({
       model: "gpt-4o-mini",
       messages: [
         { role: "system", content: systemPrompt },
-        ...messages.map((m) => ({ role: m.role, content: m.content })),
+        ...capped,
       ],
       stream: true,
       temperature: 0.6,

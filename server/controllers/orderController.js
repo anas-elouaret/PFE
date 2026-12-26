@@ -2,9 +2,33 @@ const Order = require("../models/Order");
 const User = require("../models/User");
 const { notifyOrderConfirmed, notifyAdminNewProject } = require("../hooks/notificationHooks");
 
+// Only these come from the request. Spreading req.body into Order.create let
+// a visitor set any field the schema allows: status "completed",
+// paymentStatus "paid", and a client id belonging to someone else, which put
+// a fake paid order in the admin list and on a real customer's account. This
+// route is deliberately open — people order without an account — so the
+// whitelist is what stands between the form and the database.
+const CLIENT_SETTABLE = [
+  "clientName",
+  "email",
+  "phone",
+  "items",
+  "subtotal",
+  "discount",
+  "discountPercent",
+  "total",
+  "notes",
+];
+
 exports.createOrder = async (req, res) => {
   try {
-    const orderData = { ...req.body };
+    const orderData = {};
+    for (const field of CLIENT_SETTABLE) {
+      if (req.body[field] !== undefined) orderData[field] = req.body[field];
+    }
+    // status, paymentStatus and client keep their schema defaults. The first
+    // two only ever change through PATCH /:id/status, which requires admin;
+    // client is set here only from a verified session.
     if (req.userId) orderData.client = req.userId;
     const order = await Order.create(orderData);
 
