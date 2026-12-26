@@ -13,17 +13,30 @@ const RateLimit = require("../models/RateLimit");
 // a new window is a new document and nothing is ever reset in place. A TTL
 // index deletes expired documents, which also replaces the setInterval the
 // old version left running in every instance.
+// Which address identifies the caller.
+//
+// x-forwarded-for cannot be trusted from the front: a caller sends their own
+// X-Forwarded-For and Vercel appends the real address after it, so reading
+// the first entry lets anyone pick their own bucket and walk around the
+// limit with a new value each request. Vercel sets x-real-ip itself and a
+// client cannot overwrite it, so that comes first; the last entry of
+// x-forwarded-for is the next best, being the one the closest proxy added.
+function callerIp(req) {
+  const realIp = req.headers["x-real-ip"];
+  if (typeof realIp === "string" && realIp.trim()) return realIp.trim();
+
+  const forwarded = req.headers["x-forwarded-for"];
+  if (typeof forwarded === "string" && forwarded.trim()) {
+    const parts = forwarded.split(",").map((p) => p.trim()).filter(Boolean);
+    if (parts.length) return parts[parts.length - 1];
+  }
+
+  return req.ip || req.socket?.remoteAddress || "unknown";
+}
+
 const rateLimiter = ({ windowMs = 60000, max = 10, message = "Too many requests" } = {}) => {
   return async (req, res, next) => {
-    // Behind Vercel the socket address is the proxy's, so the real caller is
-    // the first entry of x-forwarded-for. Express's req.ip gives the same
-    // when trust proxy is set; this works either way.
-    const forwarded = req.headers["x-forwarded-for"];
-    const ip =
-      (typeof forwarded === "string" && forwarded.split(",")[0].trim()) ||
-      req.ip ||
-      req.socket?.remoteAddress ||
-      "unknown";
+    const ip = callerIp(req);
 
     const now = Date.now();
     const windowStart = Math.floor(now / windowMs) * windowMs;
@@ -38,6 +51,12 @@ const rateLimiter = ({ windowMs = 60000, max = 10, message = "Too many requests"
         },
         { upsert: true, new: true, setDefaultsOnInsert: true }
       ).lean();
+
+      // Standard headers, and the only way to see from outside that the
+      // counter is actually shared between invocations: if Remaining falls
+      // across requests, the window is being counted in one place.
+      res.set("X-RateLimit-Limit", String(max));
+      res.set("X-RateLimit-Remaining", String(Math.max(0, max - doc.count)));
 
       if (doc.count > max) {
         const retryAfter = Math.ceil((windowStart + windowMs - now) / 1000);
