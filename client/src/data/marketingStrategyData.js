@@ -124,8 +124,8 @@ export const services = [
 
   // ─── Research and planning documents (AI research workflow) ───────────
   {
-    id: "competitor-analysis",
-    title: "Competitor Analysis",
+    id: "competitor-deep-dive",
+    title: "Competitor Deep Dive",
     description: "Five competitors examined in writing: how they position themselves, what they charge, what they say, and the gap you can take.",
     price: 3000,
     category: "marketing-strategy",

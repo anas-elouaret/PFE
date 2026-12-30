@@ -10,7 +10,7 @@ import { Button, Container, Badge } from "../../components/ui";
 import useSeo, { useJsonLd } from "../../hooks/useSeo";
 import { buildServiceSchema } from "../../utils/serviceSchema";
 import useServiceListJsonLd from "../../hooks/useServiceListJsonLd";
-import { localizedServiceTitle } from "../../data/serviceTranslations";
+import { localizedServiceTitle, localizedBundleDescription } from "../../data/serviceTranslations";
 
 function formatPrice(amount) {
   return new Intl.NumberFormat("fr-FR").format(amount);
@@ -106,7 +106,7 @@ export default function UgcServicesPage() {
                     </div>
                     <div className="flex-1">
                       <h3 className="text-lg font-bold text-slate-900 mb-1">{localizedServiceTitle(bundle, i18n.language)}</h3>
-                      <p className="text-sm text-zinc-500 mb-2">{bundle.description}</p>
+                      <p className="text-sm text-zinc-500 mb-2">{localizedBundleDescription(bundle, i18n.language)}</p>
                       {SHOW_PRICES ? (
                         <div className="flex items-center gap-2">
                           <span className="text-sm text-zinc-400 line-through">{formatPrice(bundle.price + bundle.savings)} MAD</span>

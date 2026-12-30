@@ -9,7 +9,7 @@ import { Badge, Container } from "../../components/ui";
 import useSeo, { useJsonLd } from "../../hooks/useSeo";
 import { buildServiceSchema } from "../../utils/serviceSchema";
 import useServiceListJsonLd from "../../hooks/useServiceListJsonLd";
-import { localizedServiceTitle } from "../../data/serviceTranslations";
+import { localizedServiceTitle, localizedBundleDescription } from "../../data/serviceTranslations";
 
 function formatPrice(amount) {
   return new Intl.NumberFormat("fr-FR").format(amount);
@@ -154,7 +154,7 @@ export default function ServiceFamilyPage({
                       <h3 className="mb-1 text-lg font-bold text-slate-900">
                         {localizedServiceTitle(bundle, i18n.language)}
                       </h3>
-                      <p className="mb-2 text-sm text-zinc-500">{bundle.description}</p>
+                      <p className="mb-2 text-sm text-zinc-500">{localizedBundleDescription(bundle, i18n.language)}</p>
                       {SHOW_PRICES ? (
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-sm text-zinc-400 line-through">

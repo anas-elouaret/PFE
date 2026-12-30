@@ -95,8 +95,13 @@ export const serviceTitles = {
   "product-copy-seo": { fr: "Fiches produits & SEO images", ar: "وصف المنتجات وسيو الصور" },
   "shot-list-moodboard": { fr: "Shot list & moodboard", ar: "لائحة اللقطات واللوحة المرجعية" },
   "product-shoot-guide": { fr: "Guide de prise de vue", ar: "دليل تصوير المنتجات" },
-  "competitor-analysis": { fr: "Analyse concurrentielle", ar: "تحليل المنافسين" },
+  "competitor-deep-dive": {
+    fr: "Analyse concurrentielle approfondie",
+    ar: "تحليل معمّق للمنافسين",
+  },
   "launch-plan-90": { fr: "Plan de lancement 90 jours", ar: "خطة إطلاق 90 يوم" },
+  deployment: { fr: "Mise en ligne & hébergement", ar: "النشر والاستضافة" },
+  portfolio: { fr: "Site portfolio", ar: "موقع بورتفوليو" },
   "personas-messaging": { fr: "Personas & messages clés", ar: "شخصيات الزبناء والرسائل" },
   "ai-chatbot": { fr: "Chatbot IA pour votre site", ar: "شات بوت ذكي للموقع" },
   "workflow-automation": { fr: "Automatisation des process", ar: "أتمتة المهام" },
@@ -113,4 +118,86 @@ export function localizedServiceTitle(service, language) {
   const base = service.title || service.name || "";
   if (lang === "en") return base;
   return serviceTitles[service.id]?.[lang] || base;
+}
+
+/**
+ * Bundle descriptions in the three languages.
+ *
+ * The bundle cards showed `bundle.description` straight from the data files,
+ * which is English for ten of the twelve bundles and French for the two
+ * web-development ones. A French or Arabic visitor on /services/graphic-design
+ * therefore read an English sentence under a French title. Each entry below
+ * supplies every language the data file does not; a missing language falls
+ * back to the data, so a new bundle shows its own text rather than a blank.
+ */
+export const bundleDescriptions = {
+  // Graphic design
+  "brand-starter": {
+    fr: "Les essentiels de l'identité pour une marque qui démarre.",
+    ar: "أساسيات الهوية البصرية للعلامات الجديدة.",
+  },
+  "print-essentials": {
+    fr: "Pack complet de design print pour votre entreprise.",
+    ar: "باقة تصميم مطبوعات كاملة لشركتك.",
+  },
+
+  // Social media
+  "social-starter": {
+    fr: "Pour une entreprise qui démarre sur les réseaux sociaux.",
+    ar: "للشركات اللي بادية فمواقع التواصل.",
+  },
+  "social-growth": {
+    fr: "Accélérez votre présence sur l'ensemble des plateformes.",
+    ar: "سرّع حضورك على جميع المنصات.",
+  },
+
+  // Marketing strategy
+  "strategy-essentials": {
+    fr: "Les bases stratégiques d'un marketing solide.",
+    ar: "الأسس الاستراتيجية لتسويق متين.",
+  },
+  "growth-accelerator": {
+    fr: "Pack complet pour une entreprise en phase de croissance.",
+    ar: "باقة كاملة للشركات فمرحلة النمو.",
+  },
+
+  // UGC
+  "ugc-starter": {
+    fr: "Lancez votre stratégie UGC avec du contenu authentique.",
+    ar: "ابدا استراتيجية UGC بمحتوى حقيقي.",
+  },
+  "ugc-complete": {
+    fr: "Suite UGC complète pour un impact maximal.",
+    ar: "باقة UGC كاملة لأقصى تأثير.",
+  },
+
+  // Photography
+  "photo-starter": {
+    fr: "Les services photo essentiels pour une nouvelle marque.",
+    ar: "خدمات التصوير الأساسية للعلامات الجديدة.",
+  },
+  "photo-complete": {
+    fr: "Couverture photo complète pour une marque établie.",
+    ar: "تغطية تصوير كاملة للعلامات المعروفة.",
+  },
+
+  // Web development (the data file is French, so these supply en and ar)
+  "web-complet": {
+    en: "Professional website with SEO and deployment included.",
+    ar: "موقع احترافي مع السيو والنشر.",
+  },
+  "presence-en-ligne": {
+    en: "Landing page and portfolio to establish your digital presence.",
+    ar: "لاندينغ بيج وبورتفوليو باش تبني حضورك الرقمي.",
+  },
+};
+
+/**
+ * The bundle's description in the given language, falling back to the
+ * catalogue's own text.
+ */
+export function localizedBundleDescription(bundle, language) {
+  if (!bundle) return "";
+  const lang = String(language || "").split("-")[0];
+  return bundleDescriptions[bundle.id]?.[lang] || bundle.description || "";
 }

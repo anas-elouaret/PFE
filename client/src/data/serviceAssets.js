@@ -228,6 +228,58 @@ const serviceAssets = {
 
   // ─── PHOTOGRAPHY ────────────────────────────────────────────────
 
+  "profile-optimization": {
+    visualCore: "Profile Audit – phone showing a polished brand profile",
+    url: `${BASE}photo-1611926653458-09294b3142bf?${QUALITY}`,
+  },
+  "personas-messaging": {
+    visualCore: "Persona Cards – audience profiles laid out on a desk",
+    url: `${BASE}photo-1522071820081-009f0129c71c?${QUALITY}`,
+  },
+  "product-copy-seo": {
+    visualCore: "Product Listing – clean product shot beside its description",
+    url: `${BASE}photo-1556742049-0cfed4f6a45d?${QUALITY}`,
+  },
+  "shot-list-moodboard": {
+    visualCore: "Shot List – contact sheet and moodboard pinned to a wall",
+    url: `${BASE}photo-1542744173-8e7e53415bb0?${QUALITY}`,
+  },
+  "product-shoot-guide": {
+    visualCore: "Studio Setup – product lit on a seamless backdrop",
+    url: `${BASE}photo-1581291518857-4e27b48ff24e?${QUALITY}`,
+  },
+  "site-web": {
+    visualCore: "Website Build – browser window of a finished site",
+    url: `${BASE}photo-1460925895917-afdab827c52f?${QUALITY}`,
+  },
+  "seo-referencement": {
+    visualCore: "Search Results – analytics showing organic growth",
+    url: `${BASE}photo-1551288049-bebda4e38f71?${QUALITY}`,
+  },
+  "deployment": {
+    visualCore: "Deployment – terminal showing a successful build",
+    url: `${BASE}photo-1498050108023-c5249f4df085?${QUALITY}`,
+  },
+  "dashboard-creation": {
+    visualCore: "Dashboard – live metrics on a wide screen",
+    url: `${BASE}photo-1543286386-713bdd548da4?${QUALITY}`,
+  },
+  "landing-page": {
+    visualCore: "Landing Page – single-page layout open on a laptop",
+    url: `${BASE}photo-1467232004584-a241de8bcf5d?${QUALITY}`,
+  },
+  "portfolio": {
+    visualCore: "Portfolio – creative work displayed across a grid",
+    url: `${BASE}photo-1545665277-5937489579f2?${QUALITY}`,
+  },
+  "ai-chatbot": {
+    visualCore: "Chat Assistant – conversation window answering a visitor",
+    url: `${BASE}photo-1587560699334-cc4ff634909a?${QUALITY}`,
+  },
+  "competitor-deep-dive": {
+    visualCore: "Competitor Report – five brands compared page by page",
+    url: `${BASE}photo-1590650153855-d9e808231d41?${QUALITY}`,
+  },
 };
 
 export default serviceAssets;
