@@ -111,3 +111,21 @@ exports.updateOrderStatus = async (req, res) => {
     res.status(500).json({ message: "Failed to update order" });
   }
 };
+
+/**
+ * Remove an order. Admin only, one order at a time, by id.
+ *
+ * There was no way to remove an order at all, so a test order placed while
+ * auditing the open POST /api/orders endpoint stayed in the production
+ * database with no route able to reach it. Deletion is permanent: the
+ * admin screen asks before calling this.
+ */
+exports.deleteOrder = async (req, res) => {
+  try {
+    const order = await Order.findByIdAndDelete(req.params.id);
+    if (!order) return res.status(404).json({ message: "Order not found" });
+    res.json({ message: "Order deleted", id: req.params.id });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to delete order" });
+  }
+};
