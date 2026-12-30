@@ -159,6 +159,11 @@
         </p>
       </div>
     </div>
+    <!-- Vercel Web Analytics. Served from this deployment, so the enforced
+         CSP's script-src 'self' covers it and no package is needed: the
+         official @vercel/analytics pulls an optional Remix peer that pins
+         React 18 and will not resolve against this project's React 19. -->
+    <script defer src="/_vercel/insights/script.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
