@@ -5,7 +5,7 @@ import { SHOW_PRICES, priceOnRequest } from "../../config/pricing";
 import {
   ShoppingBag, Tag, Zap, Info,
   ChevronDown, ChevronUp, Grid3X3, Eye,
-  PenTool, Megaphone, TrendingUp, Clapperboard, Camera, Globe,
+  PenTool, Megaphone, TrendingUp, Clapperboard, Camera, Globe, Bot,
 } from "lucide-react";
 
 const CATEGORY_ICONS = {
@@ -15,6 +15,7 @@ const CATEGORY_ICONS = {
   "clapperboard": Clapperboard,
   "camera": Camera,
   "globe": Globe,
+  "bot": Bot,
 };
 import { useCart } from "../../context/CartContext";
 import { categoryGroups } from "../../data/servicesHubData";

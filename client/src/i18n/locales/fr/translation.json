@@ -16,10 +16,10 @@
   "hero_badge": "Agence Créative Full-Service",
   "hero_heading1": "Développez plus vite.",
   "hero_heading2": "YOU GROW EVERYTHING FASTER",
-  "hero_desc": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 64 prestations livrées en 7 à 14 jours ouvrés, chiffrées sur devis.",
+  "hero_desc": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 73 prestations livrées en 7 à 14 jours ouvrés, chiffrées sur devis.",
   "hero_cta1": "Démarrer",
   "hero_cta2": "Découvrir nos services",
-  "hero_desc_sub": "Six familles de prestations chez un seul prestataire, au lieu d'en coordonner cinq. Chaque projet est chiffré dans un devis gratuit, selon son périmètre réel.",
+  "hero_desc_sub": "Sept familles de prestations chez un seul prestataire, au lieu d'en coordonner cinq. Chaque projet est chiffré dans un devis gratuit, selon son périmètre réel.",
   "services_title": "Nos Services",
   "services_desc": "De la création de contenu au marketing stratégique : choisissez la formule adaptée aux besoins de votre marque.",
   "services_logo_name": "Design de Logo",
@@ -81,7 +81,7 @@
   "auth_login_verify": "Veuillez vérifier votre email pour activer votre compte.",
   "error_generic": "Une erreur est survenue. Veuillez réessayer.",
   "premium_section_title": "Services Premium",
-  "premium_section_desc": "Six familles de prestations, un seul interlocuteur, un seul devis.",
+  "premium_section_desc": "Sept familles de prestations, un seul interlocuteur, un seul devis.",
   "premium_graphic_title": "Design Graphique",
   "premium_graphic_desc": "Création de visuels percutants, logos, identités de marque et supports print qui captivent votre audience.",
   "premium_graphic_watermark": "DESIGN",
@@ -323,6 +323,11 @@
       "heroBadge": "Design graphique",
       "title": "Design graphique et identité visuelle",
       "heroDesc": "Logo, charte graphique, affiches, packaging et cartes de visite. Fichiers sources inclus, trois séries de révisions."
+    },
+    "automation": {
+      "heroBadge": "Automatisation et IA",
+      "title": "Agent WhatsApp et automatisation au Maroc",
+      "heroDesc": "Un agent qui répond en darija et en français, des commandes qui ne se perdent plus, et un CRM à jour. Diagnostic de 30 minutes offert, chiffrage après."
     }
   },
   "cart": {
@@ -614,7 +619,7 @@
     "logout": "Déconnexion",
     "ai_consultant": "Consultant AI"
   },
-  "footer_tagline": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 64 prestations, chiffrées sur devis.",
+  "footer_tagline": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 73 prestations, chiffrées sur devis.",
   "footer_privacy": "Politique de confidentialité",
   "footer_terms": "Conditions d'utilisation",
   "footer_start_project": "Commencer un projet",
@@ -817,7 +822,7 @@
   "catalog": {
     "pretitle": "Catalogue complet",
     "title": "Toutes nos prestations",
-    "description": "64 prestations en six familles. Filtrez par catégorie, ajoutez vos prestations à la demande, et recevez un devis chiffré."
+    "description": "73 prestations en sept familles. Filtrez par catégorie, ajoutez vos prestations à la demande, et recevez un devis chiffré."
   },
   "skip_to_content": "Aller au contenu",
   "notifications": {

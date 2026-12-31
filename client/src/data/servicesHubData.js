@@ -4,6 +4,7 @@ import { services as ugcServices } from "./ugcServicesData";
 import { services as photoServices } from "./photographyServicesData";
 import { services as graphicServices } from "./graphicServicesData";
 import { services as webServices } from "./webDevelopmentServicesData";
+import { services as automationServices } from "./automationServicesData";
 
 export const categoryGroups = [
   {
@@ -47,5 +48,13 @@ export const categoryGroups = [
     icon: "globe",
     description: "Services de développement web sur mesure : sites, landing pages, dashboards, SEO et déploiement.",
     services: webServices,
+  },
+  {
+    id: "automation",
+    name: "Automatisation et agents IA",
+    icon: "bot",
+    description:
+      "Agent WhatsApp en darija et en français, organisation des commandes, confirmation COD, intégration CRM et dossier de conformité CNDP.",
+    services: automationServices,
   },
 ];

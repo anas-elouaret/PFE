@@ -102,6 +102,36 @@ export const serviceTitles = {
   "launch-plan-90": { fr: "Plan de lancement 90 jours", ar: "خطة إطلاق 90 يوم" },
   deployment: { fr: "Mise en ligne & hébergement", ar: "النشر والاستضافة" },
   portfolio: { fr: "Site portfolio", ar: "موقع بورتفوليو" },
+
+  // Automation and AI agents
+  "diagnostic-automatisation": {
+    fr: "Diagnostic d'automatisation",
+    ar: "تشخيص الأتمتة",
+  },
+  "agent-whatsapp": { fr: "Agent WhatsApp", ar: "وكيل واتساب" },
+  "organisation-commandes": {
+    fr: "Organisation des commandes",
+    ar: "تنظيم الطلبات",
+  },
+  "confirmation-cod": {
+    fr: "Confirmation des commandes COD",
+    ar: "تأكيد الطلبات عند الاستلام",
+  },
+  "qualification-leads": { fr: "Qualification des leads", ar: "فرز الليدات" },
+  "reservation-automatique": { fr: "Prise de réservation", ar: "أخذ الحجوزات" },
+  "integration-crm": { fr: "Intégration CRM", ar: "الربط مع CRM" },
+  "pack-conformite-cndp": { fr: "Pack conformité CNDP", ar: "باقة المطابقة CNDP" },
+  "formation-equipe-ia": { fr: "Formation de l'équipe", ar: "تكوين الفريق" },
+  "ai-chatbot": { fr: "Chatbot IA pour votre site", ar: "شاتبوت ذكي لموقعك" },
+  "workflow-automation": { fr: "Automatisation des process", ar: "أتمتة المسارات" },
+  "automatisation-essentiel": {
+    fr: "Automatisation Essentiel",
+    ar: "باقة الأتمتة الأساسية",
+  },
+  "automatisation-croissance": {
+    fr: "Automatisation Croissance",
+    ar: "باقة الأتمتة للنمو",
+  },
   "personas-messaging": { fr: "Personas & messages clés", ar: "شخصيات الزبناء والرسائل" },
   "ai-chatbot": { fr: "Chatbot IA pour votre site", ar: "شات بوت ذكي للموقع" },
   "workflow-automation": { fr: "Automatisation des process", ar: "أتمتة المهام" },
@@ -189,6 +219,16 @@ export const bundleDescriptions = {
   "presence-en-ligne": {
     en: "Landing page and portfolio to establish your digital presence.",
     ar: "لاندينغ بيج وبورتفوليو باش تبني حضورك الرقمي.",
+  },
+
+  // Automation and AI agents
+  "automatisation-essentiel": {
+    en: "One channel, the agent and the orders organised: where a small project starts.",
+    ar: "قناة وحدة، الوكيل والطلبات منظمين: بداية المشروع الصغير.",
+  },
+  "automatisation-croissance": {
+    en: "Several channels, the CRM wired in and the compliance file prepared.",
+    ar: "عدة قنوات، الربط مع CRM وملف المطابقة موجود.",
   },
 };
 

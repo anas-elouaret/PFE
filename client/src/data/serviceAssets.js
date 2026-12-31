@@ -280,6 +280,42 @@ const serviceAssets = {
     visualCore: "Competitor Report – five brands compared page by page",
     url: `${BASE}photo-1590650153855-d9e808231d41?${QUALITY}`,
   },
+  "diagnostic-automatisation": {
+    visualCore: "Diagnostic – notes and message counts worked out on paper",
+    url: `${BASE}photo-1454165804606-c3d57bc86b40?${QUALITY}`,
+  },
+  "agent-whatsapp": {
+    visualCore: "Phone Chat – a conversation answered on a messaging app",
+    url: `${BASE}photo-1611746872915-64382b5c76da?${QUALITY}`,
+  },
+  "organisation-commandes": {
+    visualCore: "Order Desk – incoming orders collected into one list",
+    url: `${BASE}photo-1552664730-d307ca884978?${QUALITY}`,
+  },
+  "confirmation-cod": {
+    visualCore: "Parcel Confirmed – package checked before dispatch",
+    url: `${BASE}photo-1586769852836-bc069f19e1b6?${QUALITY}`,
+  },
+  "qualification-leads": {
+    visualCore: "Viewing – keys and a property handed over",
+    url: `${BASE}photo-1560518883-ce09059eeffa?${QUALITY}`,
+  },
+  "reservation-automatique": {
+    visualCore: "Set Table – restaurant table laid for a booking",
+    url: `${BASE}photo-1517248135467-4c7edcad34c4?${QUALITY}`,
+  },
+  "integration-crm": {
+    visualCore: "Connected Systems – records flowing into one place",
+    url: `${BASE}photo-1563986768609-322da13575f3?${QUALITY}`,
+  },
+  "pack-conformite-cndp": {
+    visualCore: "Compliance File – signed paperwork in a folder",
+    url: `${BASE}photo-1521791136064-7986c2920216?${QUALITY}`,
+  },
+  "formation-equipe-ia": {
+    visualCore: "Team Session – a short training round a laptop",
+    url: `${BASE}photo-1573164713988-8665fc963095?${QUALITY}`,
+  },
 };
 
 export default serviceAssets;

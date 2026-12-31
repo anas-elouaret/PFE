@@ -16,10 +16,10 @@
   "hero_badge": "Full-Service Creative Agency",
   "hero_heading1": "Grow Faster.",
   "hero_heading2": "YOU GROW EVERYTHING FASTER",
-  "hero_desc": "Design, social media, UGC, photography and web for Moroccan brands. 64 services delivered in 7 to 14 business days, quoted per project.",
+  "hero_desc": "Design, social media, UGC, photography and web for Moroccan brands. 73 services delivered in 7 to 14 business days, quoted per project.",
   "hero_cta1": "Get Started",
   "hero_cta2": "Explore our services",
-  "hero_desc_sub": "Six service families from one provider, instead of coordinating five. Every project is quoted for free, on its actual scope.",
+  "hero_desc_sub": "Seven service families from one provider, instead of coordinating five. Every project is quoted for free, on its actual scope.",
   "services_title": "Our Services",
   "services_desc": "From content creation to strategic marketing: choose the package that fits your brand's needs.",
   "services_logo_name": "Logo Design",
@@ -81,7 +81,7 @@
   "auth_login_verify": "Please check your email to verify your account.",
   "error_generic": "An error occurred. Please try again.",
   "premium_section_title": "Premium Services",
-  "premium_section_desc": "Six service families, one point of contact, one quote.",
+  "premium_section_desc": "Seven service families, one point of contact, one quote.",
   "premium_graphic_title": "Graphic Design",
   "premium_graphic_desc": "Striking visuals, logos, brand identities and print materials that captivate your audience.",
   "premium_graphic_watermark": "DESIGN",
@@ -323,6 +323,11 @@
       "heroBadge": "Graphic design",
       "title": "Graphic design and brand identity",
       "heroDesc": "Logo, brand guidelines, posters, packaging and business cards. Source files included, three rounds of revisions."
+    },
+    "automation": {
+      "heroBadge": "Automation and AI",
+      "title": "WhatsApp agents and automation in Morocco",
+      "heroDesc": "An agent that answers in Moroccan Arabic and French, orders that stop getting lost, and a CRM that stays current. A free 30-minute diagnostic first, a quote after."
     }
   },
   "cart": {
@@ -601,7 +606,7 @@
     "logout": "Logout",
     "ai_consultant": "AI Consultant"
   },
-  "footer_tagline": "Design, social media, UGC, photography and web for Moroccan brands. 64 services, quoted per project.",
+  "footer_tagline": "Design, social media, UGC, photography and web for Moroccan brands. 73 services, quoted per project.",
   "footer_privacy": "Privacy Policy",
   "footer_terms": "Terms of Service",
   "footer_start_project": "Start a Project",
@@ -804,7 +809,7 @@
   "catalog": {
     "pretitle": "Full catalogue",
     "title": "Every service we offer",
-    "description": "64 services in six families. Filter by category, add what you need, and get a priced quote."
+    "description": "73 services in seven families. Filter by category, add what you need, and get a priced quote."
   },
   "skip_to_content": "Skip to content",
   "notifications": {
