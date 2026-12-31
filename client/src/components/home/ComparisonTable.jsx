@@ -28,7 +28,7 @@ export default function ComparisonTable() {
   const { t } = useTranslation();
 
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section data-motion="comparison" className="py-16 sm:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 mb-4">
@@ -62,7 +62,7 @@ export default function ComparisonTable() {
                       >
                         {t(col.labelKey)}
                       </dt>
-                      <dd className="shrink-0">
+                      <dd className="shrink-0" data-tick={col.growstack || undefined}>
                         {hasCheck ? (
                           <Check size={16} className="text-emerald-600" strokeWidth={3} aria-label="oui" />
                         ) : (
@@ -115,7 +115,9 @@ export default function ComparisonTable() {
                       }`}
                     >
                       {hasCheck ? (
-                        <Check size={18} className="text-emerald-600 shrink-0" strokeWidth={3} />
+                        <span data-tick={col.growstack || undefined}>
+                          <Check size={18} className="text-emerald-600 shrink-0" strokeWidth={3} />
+                        </span>
                       ) : (
                         <X size={18} className="text-red-500 shrink-0" strokeWidth={3} />
                       )}

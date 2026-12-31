@@ -13,7 +13,7 @@ export default function DeliverablesSection() {
   const { t } = useTranslation();
 
   return (
-    <section className="py-16 sm:py-24 bg-slate-50">
+    <section data-motion="deliverables" className="overflow-x-clip py-16 sm:py-24 bg-slate-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-12 sm:mb-16"
@@ -32,6 +32,7 @@ export default function DeliverablesSection() {
             return (
               <motion.div
                 key={item.key}
+                data-card
               >
                 <div className="border-2 border-black bg-white p-8 transition-all duration-300 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] h-full flex flex-col items-center text-center">
                   <div className="w-16 h-16 border-2 border-black flex items-center justify-center mb-5 bg-white">

@@ -13,6 +13,8 @@ import FaqSection from "../../components/home/FaqSection";
 import WhyChooseUsSection from "../../components/home/WhyChooseUsSection";
 import DeliverablesSection from "../../components/home/DeliverablesSection";
 import ProjectsSection from "../../components/home/ProjectsSection";
+import RevealWords from "../../components/animations/RevealWords";
+import useHomeMotion from "../../hooks/useHomeMotion";
 import useSeo, { useJsonLd, ORIGIN } from "../../hooks/useSeo";
 
 // Columns of the hero mosaic. Each tile names a service id from the shared
@@ -47,6 +49,7 @@ function ServiceMosaicGrid() {
       {mosaicColumns.map((column, columnIndex) => (
         <div
           key={columnIndex}
+          data-column
           className={`contents lg:flex lg:flex-col lg:gap-[4px] lg:w-full ${column.offset}`}
         >
           {column.tiles.map((tile) => {
@@ -85,10 +88,10 @@ function CTASection() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative py-16 sm:py-28 px-4 bg-slate-50 overflow-hidden">
+    <section data-motion="cta" className="relative py-16 sm:py-28 px-4 bg-slate-50 overflow-hidden">
       <div className="absolute inset-0 bg-slate-50" />
       <motion.div className="relative max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">{t("cta_heading")}</h2>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6"><RevealWords text={t("cta_heading")} /></h2>
         <p className="text-base sm:text-lg text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">{t("cta_desc")}</p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
@@ -160,16 +163,18 @@ export default function HomePage() {
     },
     "faq"
   );
+  const rootRef = useRef(null);
   const heroRef = useRef(null);
+  useHomeMotion(rootRef);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.95]);
 
   return (
-    <>
+    <div ref={rootRef}>
       <HeroIntro />
       {/* âââ HERO âââ */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden bg-white">
+      <section ref={heroRef} data-motion="hero" className="relative min-h-screen flex items-center overflow-hidden bg-white">
         <motion.div style={{ opacity: heroOpacity, scale: heroScale }} className="w-full overflow-hidden">
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-36 overflow-hidden">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -187,7 +192,7 @@ export default function HomePage() {
                   {t("hero_heading2")}
                 </p>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-6 text-slate-900">
-                  {t("hero_h1")}
+                  <RevealWords text={t("hero_h1")} />
                 </h1>
                 <p className="text-base sm:text-lg max-w-xl leading-relaxed mb-10 text-slate-600">{t("hero_desc_sub")}</p>
                 <div className="flex flex-col sm:flex-row gap-4">
@@ -238,6 +243,6 @@ export default function HomePage() {
 
       {/* --- OTHER GROWSTACK PRODUCTS --- */}
       <ProjectsSection />
-    </>
+    </div>
   );
 }
