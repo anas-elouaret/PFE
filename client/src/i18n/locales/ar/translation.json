@@ -726,5 +726,18 @@
       "inProgress": "قيد الإنجاز",
       "completed": "منتهية"
     }
-  }
+  },
+  "story_skip": "تجاوز الأنيميشن",
+  "story_scroll": "انزل لتحت",
+  "story_missing": "ناقصة قطعة واحدة.",
+  "story_yours": "ديالك.",
+  "story_label": "علامتك",
+  "story_marketing": "استراتيجية التسويق",
+  "story_social": "مواقع التواصل",
+  "story_ugc": "محتوى UGC",
+  "story_graphic": "التصميم الغرافيكي",
+  "story_photo": "التصوير",
+  "story_web": "مواقع الويب",
+  "story_automation": "الأتمتة والذكاء الاصطناعي",
+  "story_see": "شوف هاد الخدمة"
 }

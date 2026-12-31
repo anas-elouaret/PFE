@@ -823,5 +823,18 @@
     "title": "Packages built for getting started",
     "description": "Several services together in one quote, with the same timeline and the same revisions as buying them separately."
   },
-  "hero_h1": "Digital agency in Morocco"
+  "hero_h1": "Digital agency in Morocco",
+  "story_skip": "Skip the animation",
+  "story_scroll": "Scroll",
+  "story_missing": "One piece is missing.",
+  "story_yours": "Yours.",
+  "story_label": "YOUR BRAND",
+  "story_marketing": "Marketing strategy",
+  "story_social": "Social media",
+  "story_ugc": "UGC content",
+  "story_graphic": "Graphic design",
+  "story_photo": "Photography",
+  "story_web": "Websites",
+  "story_automation": "Automation & AI",
+  "story_see": "See this service"
 }

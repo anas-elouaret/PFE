@@ -836,5 +836,18 @@
     "title": "Des packs pensés pour démarrer",
     "description": "Plusieurs prestations réunies dans un seul devis, avec le même délai et les mêmes révisions que les prestations à l'unité."
   },
-  "hero_h1": "Agence digitale au Maroc"
+  "hero_h1": "Agence digitale au Maroc",
+  "story_skip": "Passer l'animation",
+  "story_scroll": "Faites défiler",
+  "story_missing": "Il manque une pièce.",
+  "story_yours": "La vôtre.",
+  "story_label": "VOTRE MARQUE",
+  "story_marketing": "Stratégie marketing",
+  "story_social": "Réseaux sociaux",
+  "story_ugc": "Contenu UGC",
+  "story_graphic": "Design graphique",
+  "story_photo": "Photographie",
+  "story_web": "Sites web",
+  "story_automation": "Automatisation & IA",
+  "story_see": "Voir ce service"
 }

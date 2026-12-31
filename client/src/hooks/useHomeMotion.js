@@ -201,16 +201,18 @@ function build(root, gsap, ScrollTrigger) {
         }
       }
 
-      // 6. Closing question: it fills in word by word as the visitor arrives.
+      // 6. Closing: the two halves of the logo fly in and lock, then the
+      // question lights up word by word.
       const cta = section("cta");
       if (isBelow(cta)) {
-        gsap.from(parts(cta, "word"), {
-          opacity: 0.15,
-          y: 14,
-          ease: "none",
-          stagger: 0.4,
-          scrollTrigger: { trigger: cta, start: "top 80%", end: "top 35%", scrub: 0.4 },
-        });
+        const [left, right] = parts(cta, "half");
+        const reach = desktop ? 620 : 210;
+        gsap
+          .timeline({ scrollTrigger: { trigger: cta, start: "top 85%", end: desktop ? "top 15%" : "top 25%", scrub: 0.5 } })
+          .from(left, { x: -reach, rotation: -50, duration: 1, ease: "power2.in" }, 0)
+          .from(right, { x: reach, rotation: 50, duration: 1, ease: "power2.in" }, 0)
+          .from(parts(cta, "glow"), { scale: 0, autoAlpha: 0, duration: 0.35, ease: "power2.out" }, 0.98)
+          .from(parts(cta, "word"), { opacity: 0.12, y: 26, duration: 0.3, stagger: 0.1 }, 1);
       }
 
       return () => introWatch?.disconnect();

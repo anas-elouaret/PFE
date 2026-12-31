@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -6,6 +6,7 @@ import {
   ArrowRight, Sparkles
 } from "lucide-react";
 import HeroIntro from "../../components/home/HeroIntro";
+import PuzzleStory from "../../components/home/story/PuzzleStory";
 import ServiceVisual from "../../components/services/ServiceVisual";
 import ComparisonTable from "../../components/home/ComparisonTable";
 import WorkflowSection from "../../components/home/WorkflowSection";
@@ -84,31 +85,125 @@ function ServiceMosaicGrid() {
   );
 }
 
+// The 3D opening needs WebGL 2, and stays out of the way of anyone who asked
+// for less motion or less data. They get the still hero.
+function canPlayStory() {
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    if (navigator.connection?.saveData) return false;
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
+
+/** The hero without 3D. */
+function StillHero() {
+  const { t } = useTranslation();
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.95]);
+
+  return (
+    <section ref={heroRef} data-motion="hero" className="relative min-h-screen flex items-center overflow-hidden bg-white">
+      <motion.div style={{ opacity: heroOpacity, scale: heroScale }} className="w-full overflow-hidden">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-36 overflow-hidden">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-5 w-full flex flex-col justify-center"
+            >
+              <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-none mb-8 bg-orange-500 text-white border-2 border-orange-500">
+                <Sparkles size={12} />
+                {t("hero_badge")}
+              </span>
+              <p className="text-sm font-black uppercase tracking-[0.2em] text-slate-400 mb-3">
+                {t("hero_heading2")}
+              </p>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-6 text-slate-900">
+                <RevealWords text={t("hero_h1")} />
+              </h1>
+              <p className="text-base sm:text-lg max-w-xl leading-relaxed mb-10 text-slate-600">{t("hero_desc_sub")}</p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-none border-2 border-orange-500 font-black text-sm text-white bg-orange-500 hover:bg-orange-600 transition-all duration-200"
+                >
+                  {t("hero_cta2")}
+                </Link>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-7 w-full grid grid-cols-2 lg:grid-cols-3 gap-[4px] items-start overflow-hidden lg:pe-4"
+            >
+              <ServiceMosaicGrid />
+            </motion.div>
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
 function CTASection() {
   const { t } = useTranslation();
 
   return (
-    <section data-motion="cta" className="relative py-16 sm:py-28 px-4 bg-slate-50 overflow-hidden">
-      <div className="absolute inset-0 bg-slate-50" />
-      <motion.div className="relative max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6"><RevealWords text={t("cta_heading")} /></h2>
-        <p className="text-base sm:text-lg text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">{t("cta_desc")}</p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+    <section
+      data-motion="cta"
+      className="relative overflow-hidden px-4 py-20 sm:py-32"
+      style={{ background: "radial-gradient(110% 90% at 50% 35%, #14213d 0%, #0b1120 60%, #070b14 100%)" }}
+    >
+      <div className="relative mx-auto max-w-4xl text-center" style={{ color: "#fff" }}>
+        <div className="relative mx-auto mb-8 h-[150px] w-[188px] sm:h-[220px] sm:w-[275px]" aria-hidden="true">
+          <span
+            data-glow
+            className="absolute -inset-1/2 rounded-full"
+            style={{ background: "radial-gradient(circle, rgba(255,122,61,.55), transparent 62%)" }}
+          />
+          {["inset(0 50% 0 0)", "inset(0 0 0 50%)"].map((clipPath) => (
+            <img
+              key={clipPath}
+              data-half
+              src="/logo.webp"
+              alt=""
+              width="469"
+              height="375"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-contain"
+              style={{ clipPath }}
+            />
+          ))}
+        </div>
+        <h2 className="mb-6 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-7xl" style={{ color: "#fff" }}>
+          <RevealWords text={t("cta_heading")} />
+        </h2>
+        <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed sm:text-lg" style={{ color: "#cbd5e1" }}>{t("cta_desc")}</p>
+        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link
             to="/get-started"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-none font-black text-sm text-white bg-orange-500 hover:bg-orange-600 border-2 border-orange-500 transition-all duration-200"
+            className="inline-flex items-center gap-2 border-2 border-orange-500 bg-orange-500 px-8 py-4 text-sm font-black text-white transition-colors duration-200 hover:bg-orange-600"
           >
             {t("cta_cta1")}
-            <ArrowRight size={14} />
+            <ArrowRight size={14} className="rtl:rotate-180" />
           </Link>
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-none border-2 border-slate-200 font-black text-sm text-slate-900 hover:border-slate-300 hover:bg-slate-100 transition-all duration-200"
+            className="inline-flex items-center gap-2 border-2 px-8 py-4 text-sm font-black transition-colors duration-200 hover:bg-white/10"
+            style={{ color: "#fff", borderColor: "rgba(255,255,255,.35)" }}
           >
             {t("cta_cta2")}
           </Link>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -164,61 +259,21 @@ export default function HomePage() {
     "faq"
   );
   const rootRef = useRef(null);
-  const heroRef = useRef(null);
+  const [story, setStory] = useState(canPlayStory);
+  const dropStory = useCallback(() => setStory(false), []);
   useHomeMotion(rootRef);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.95]);
 
   return (
     <div ref={rootRef}>
       <HeroIntro />
       {/* âââ HERO âââ */}
-      <section ref={heroRef} data-motion="hero" className="relative min-h-screen flex items-center overflow-hidden bg-white">
-        <motion.div style={{ opacity: heroOpacity, scale: heroScale }} className="w-full overflow-hidden">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-36 overflow-hidden">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-5 w-full flex flex-col justify-center"
-              >
-                <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-none mb-8 bg-orange-500 text-white border-2 border-orange-500">
-                  <Sparkles size={12} />
-                  {t("hero_badge")}
-                </span>
-                <p className="text-sm font-black uppercase tracking-[0.2em] text-slate-400 mb-3">
-                  {t("hero_heading2")}
-                </p>
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-6 text-slate-900">
-                  <RevealWords text={t("hero_h1")} />
-                </h1>
-                <p className="text-base sm:text-lg max-w-xl leading-relaxed mb-10 text-slate-600">{t("hero_desc_sub")}</p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Link
-                    to="/services"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-none border-2 border-orange-500 font-black text-sm text-white bg-orange-500 hover:bg-orange-600 transition-all duration-200"
-                  >
-                    {t("hero_cta2")}
-                  </Link>
-                </div>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-7 w-full grid grid-cols-2 lg:grid-cols-3 gap-[4px] items-start overflow-hidden lg:pe-4"
-              >
-                <ServiceMosaicGrid />
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
+      {story ? <PuzzleStory onUnavailable={dropStory} /> : <StillHero />}
+
 
       {/* âââ COMPARISON TABLE âââ */}
-      <ComparisonTable />
+      <div id="after-story" className="scroll-mt-16">
+        <ComparisonTable />
+      </div>
 
 
       {/* âââ WHY CHOOSE US âââ */}
