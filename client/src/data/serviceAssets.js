@@ -316,6 +316,38 @@ const serviceAssets = {
     visualCore: "Team Session – a short training round a laptop",
     url: `${BASE}photo-1573164713988-8665fc963095?${QUALITY}`,
   },
+  "mariage-marocain": {
+    visualCore: "Wedding Day – bride and groom photographed during the celebration",
+    url: `${BASE}photo-1519225421980-715cb0215aed?${QUALITY}`,
+  },
+  "video-evenement": {
+    visualCore: "Event Filming – camera on a stabiliser covering a celebration",
+    url: `${BASE}photo-1493225457124-a3eb161ffa5f?${QUALITY}`,
+  },
+  "best-of-montage": {
+    visualCore: "Edit Suite – footage cut together on a timeline",
+    url: `${BASE}photo-1574717024653-61fd2cf4d44d?${QUALITY}`,
+  },
+  "fiancailles": {
+    visualCore: "Engagement – rings exchanged between two hands",
+    url: `${BASE}photo-1505236858219-8359eb29e329?${QUALITY}`,
+  },
+  "ceremonie-henne": {
+    visualCore: "Henna Night – henna patterns drawn on hands",
+    url: `${BASE}photo-1596178065887-1198b6148b2b?${QUALITY}`,
+  },
+  "anniversaire": {
+    visualCore: "Birthday – candles lit on a cake before the guests",
+    url: `${BASE}photo-1530103862676-de8c9debad1d?${QUALITY}`,
+  },
+  "fete-privee": {
+    visualCore: "Family Gathering – a private celebration in full swing",
+    url: `${BASE}photo-1529636798458-92182e662485?${QUALITY}`,
+  },
+  "salle-fetes": {
+    visualCore: "Reception Hall – a venue dressed and lit for an evening",
+    url: `${BASE}photo-1519167758481-83f550bb49b3?${QUALITY}`,
+  },
 };
 
 export default serviceAssets;

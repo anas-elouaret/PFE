@@ -222,6 +222,132 @@ export const services = [
       "Written for your actual products, with a 60-minute walkthrough call",
     ],
   },
+  {
+    id: "mariage-marocain",
+    title: "Couverture de mariage marocain",
+    description:
+      "La journée entière, des préparatifs à la zaffa et jusqu'à la fin de la soirée. Un mariage marocain change de décor et de tenue plusieurs fois : la couverture est construite autour de ces moments, pas autour d'un nombre d'heures.",
+    category: "celebration",
+    icon: "💍",
+    popular: true,
+    tags: ["mariage", "evenement", "reportage"],
+    features: [
+      "Préparatifs, cérémonie, salle et soirée",
+      "Chaque changement de tenue traité comme une séquence à part",
+      "Portraits des mariés et photos de famille organisées sur place",
+      "Repérage de la salle avant le jour J",
+      "Galerie complète retouchée, plus une sélection rapide pour les réseaux",
+    ],
+  },
+  {
+    id: "video-evenement",
+    title: "Vidéo d'événement",
+    description:
+      "Captation vidéo professionnelle de la journée, au stabilisateur, avec le son des moments qui comptent : les youyous, la musique, les discours.",
+    category: "celebration",
+    icon: "🎬",
+    popular: true,
+    tags: ["video", "evenement", "mariage"],
+    features: [
+      "Tournage stabilisé, sans plans tremblants",
+      "Son enregistré pour les discours et la musique, pas seulement l'image",
+      "Les moments clés repérés avec vous avant le jour J",
+      "Fichiers sources conservés et remis sur demande",
+      "Se combine avec le montage Best Of, ou se livre brut si vous montez vous-même",
+    ],
+  },
+  {
+    id: "best-of-montage",
+    title: "Montage Best Of",
+    description:
+      "Le film court de la journée : quelques minutes montées sur la musique, celles qu'on regarde et qu'on partage, tirées de l'ensemble de la captation.",
+    category: "celebration",
+    icon: "✂️",
+    tags: ["montage", "video", "best-of"],
+    features: [
+      "Un format court pour les réseaux et un format long à garder",
+      "Musique choisie avec vous, libre de droits",
+      "Étalonnage des couleurs sur l'ensemble du film",
+      "Deux séries de modifications comprises",
+      "Format vertical fourni en plus, pour les stories et les reels",
+    ],
+  },
+  {
+    id: "fiancailles",
+    title: "Séance de fiançailles",
+    description:
+      "La khotba photographiée comme une cérémonie à part entière : l'échange, les familles réunies, et une série de portraits du couple.",
+    category: "celebration",
+    icon: "💐",
+    tags: ["fiancailles", "khotba", "couple"],
+    features: [
+      "L'échange des bagues et les moments de famille",
+      "Série de portraits du couple, posés et spontanés",
+      "Détails : tenues, décoration, plateaux",
+      "Galerie livrée rapidement, pour l'annonce",
+    ],
+  },
+  {
+    id: "ceremonie-henne",
+    title: "Cérémonie du henné",
+    description:
+      "La soirée du henné a sa propre lumière et son propre rythme. Elle se photographie comme une cérémonie complète : la neggafa, les motifs, les chants et les invités.",
+    category: "celebration",
+    icon: "🖐️",
+    tags: ["henne", "tradition", "mariage"],
+    features: [
+      "Les motifs photographiés de près, pendant et une fois terminés",
+      "La neggafa, les tenues et la décoration",
+      "Travail adapté à la lumière chaude et basse de la soirée",
+      "Les invités et les moments de chant",
+    ],
+  },
+  {
+    id: "anniversaire",
+    title: "Anniversaire",
+    description:
+      "Couverture d'anniversaire, pour un enfant comme pour un adulte : la décoration avant l'arrivée des invités, le gâteau, et les invités eux-mêmes.",
+    category: "celebration",
+    icon: "🎂",
+    tags: ["anniversaire", "famille", "evenement"],
+    features: [
+      "La décoration photographiée avant que la salle se remplisse",
+      "Le gâteau et les bougies, sans rater le moment",
+      "Photos de groupe organisées rapidement, sans immobiliser la fête",
+      "Galerie livrée sous quelques jours",
+    ],
+  },
+  {
+    id: "fete-privee",
+    title: "Fête privée",
+    description:
+      "Baptême, aqiqa, retour de pèlerinage, réussite, départ en retraite : les réunions de famille qui ne reviennent pas, couvertes sans protocole.",
+    category: "celebration",
+    icon: "🎉",
+    tags: ["fete", "famille", "evenement"],
+    features: [
+      "Durée adaptée à la réception, de deux heures à la soirée entière",
+      "Reportage discret, sans mise en scène permanente",
+      "Photos de groupe par famille si vous le souhaitez",
+      "Galerie partageable avec tous les invités",
+    ],
+  },
+  {
+    id: "salle-fetes",
+    title: "Salles des fêtes et lieux de réception",
+    description:
+      "Pour les salles, traiteurs et neggafates : le lieu photographié dressé et éclairé comme un soir d'événement, pour vos propres annonces et votre catalogue.",
+    category: "celebration",
+    icon: "🏛️",
+    tags: ["salle", "b2b", "lieu"],
+    features: [
+      "Salle dressée et mise en lumière, pas une pièce vide",
+      "Plusieurs configurations dans la même séance",
+      "Détails : tables, décoration, entrée, scène",
+      "Cadrages prévus pour Instagram et pour un site de réservation",
+      "Droits d'utilisation commerciale inclus pour vos propres supports",
+    ],
+  },
 ];
 
 export const bundles = [
@@ -247,6 +373,23 @@ export const bundles = [
     services: ["product-photography", "lifestyle-photography", "event-photography", "corporate-photography"],
     savings: 3000,
   },
+
+  {
+    id: "pack-mariage",
+    title: "Pack Mariage",
+    description: "Photo et vidéo de la journée, avec le film Best Of monté.",
+    category: "photography",
+    icon: "💍",
+    services: ["mariage-marocain", "video-evenement", "best-of-montage"],
+  },
+  {
+    id: "pack-celebration",
+    title: "Pack Célébration",
+    description: "Les deux cérémonies qui précèdent le mariage, couvertes ensemble.",
+    category: "photography",
+    icon: "💐",
+    services: ["fiancailles", "ceremonie-henne"],
+  },
 ];
 
 export const recommendations = [
@@ -259,5 +402,6 @@ export const categories = [
   { id: "product", name: "Product" },
   { id: "corporate", name: "Corporate" },
   { id: "event", name: "Event" },
+  { id: "celebration", name: "Célébrations" },
   { id: "specialty", name: "Specialty" },
 ];

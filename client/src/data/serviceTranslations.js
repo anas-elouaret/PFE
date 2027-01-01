@@ -124,6 +124,24 @@ export const serviceTitles = {
   "formation-equipe-ia": { fr: "Formation de l'équipe", ar: "تكوين الفريق" },
   "ai-chatbot": { fr: "Chatbot IA pour votre site", ar: "شاتبوت ذكي لموقعك" },
   "workflow-automation": { fr: "Automatisation des process", ar: "أتمتة المسارات" },
+
+  // Celebrations
+  "mariage-marocain": {
+    fr: "Couverture de mariage marocain",
+    ar: "تغطية العرس المغربي",
+  },
+  "video-evenement": { fr: "Vidéo d'événement", ar: "تصوير فيديو للمناسبة" },
+  "best-of-montage": { fr: "Montage Best Of", ar: "مونتاج Best Of" },
+  fiancailles: { fr: "Séance de fiançailles", ar: "تصوير الخطوبة" },
+  "ceremonie-henne": { fr: "Cérémonie du henné", ar: "ليلة الحناء" },
+  anniversaire: { fr: "Anniversaire", ar: "عيد الميلاد" },
+  "fete-privee": { fr: "Fête privée", ar: "حفلات خاصة" },
+  "salle-fetes": {
+    fr: "Salles des fêtes et lieux de réception",
+    ar: "قاعات الحفلات والمناسبات",
+  },
+  "pack-mariage": { fr: "Pack Mariage", ar: "باقة العرس" },
+  "pack-celebration": { fr: "Pack Célébration", ar: "باقة المناسبات" },
   "automatisation-essentiel": {
     fr: "Automatisation Essentiel",
     ar: "باقة الأتمتة الأساسية",
@@ -229,6 +247,16 @@ export const bundleDescriptions = {
   "automatisation-croissance": {
     en: "Several channels, the CRM wired in and the compliance file prepared.",
     ar: "عدة قنوات، الربط مع CRM وملف المطابقة موجود.",
+  },
+
+  // Celebrations
+  "pack-mariage": {
+    en: "Photo and video of the day, with the Best Of film edited.",
+    ar: "تصوير وفيديو ديال النهار، مع فيلم Best Of مونطي.",
+  },
+  "pack-celebration": {
+    en: "The two ceremonies before the wedding, covered together.",
+    ar: "الحفلتين لي قبل العرس، مغطيين مع بعض.",
   },
 };
 

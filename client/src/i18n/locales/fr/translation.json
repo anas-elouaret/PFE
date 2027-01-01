@@ -16,7 +16,7 @@
   "hero_badge": "Agence Créative Full-Service",
   "hero_heading1": "Développez plus vite.",
   "hero_heading2": "YOU GROW EVERYTHING FASTER",
-  "hero_desc": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 73 prestations livrées en 7 à 14 jours ouvrés, chiffrées sur devis.",
+  "hero_desc": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 81 prestations livrées en 7 à 14 jours ouvrés, chiffrées sur devis.",
   "hero_cta1": "Démarrer",
   "hero_cta2": "Découvrir nos services",
   "hero_desc_sub": "Sept familles de prestations chez un seul prestataire, au lieu d'en coordonner cinq. Chaque projet est chiffré dans un devis gratuit, selon son périmètre réel.",
@@ -619,7 +619,7 @@
     "logout": "Déconnexion",
     "ai_consultant": "Consultant AI"
   },
-  "footer_tagline": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 73 prestations, chiffrées sur devis.",
+  "footer_tagline": "Design, réseaux sociaux, UGC, photo et web pour les marques marocaines. 81 prestations, chiffrées sur devis.",
   "footer_privacy": "Politique de confidentialité",
   "footer_terms": "Conditions d'utilisation",
   "footer_start_project": "Commencer un projet",
@@ -822,7 +822,7 @@
   "catalog": {
     "pretitle": "Catalogue complet",
     "title": "Toutes nos prestations",
-    "description": "73 prestations en sept familles. Filtrez par catégorie, ajoutez vos prestations à la demande, et recevez un devis chiffré."
+    "description": "81 prestations en sept familles. Filtrez par catégorie, ajoutez vos prestations à la demande, et recevez un devis chiffré."
   },
   "skip_to_content": "Aller au contenu",
   "notifications": {
